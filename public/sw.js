@@ -1,5 +1,5 @@
 // Cache hors-ligne : l'appli fonctionne sur le terrain même sans réseau
-const CACHE = "cross-v3-9";
+const CACHE = "cross-v3-12";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 const JSQR = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
 self.addEventListener("install", e => {
