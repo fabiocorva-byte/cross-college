@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a5c7a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cross">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="__FAVICON__">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Cross du collège</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14213d;--muted:#64708a;--line:#e3e7ef;--brand:#1d3f8f;--brand2:#2f63d6;--accent:#f28c28;
+  --vp:#137a3f;--v:#5cb85c;--j:#f2c230;--r:#d9463b;--nn:#9aa3b5;--radius:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;overflow-x:clip}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+header .top{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header h1{font-size:20px;margin:0;font-weight:800}
+header .sub{opacity:.85;font-size:13px}
+header .logo{width:48px;height:48px;flex:none;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+nav{max-width:1100px;margin:12px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 13px;border-radius:12px 12px 0 0;white-space:nowrap;font-weight:600;font-size:14px;opacity:.85}
+nav a.on{background:var(--bg);color:var(--brand);opacity:1;box-shadow:0 -3px 8px rgba(0,0,0,.12)}
+nav a{border-radius:16px 16px 0 0}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 70px}
+h2{font-size:19px;margin:6px 0 14px}
+h3{font-size:16px;margin:0 0 10px}
+.card{background:var(--card);border-radius:20px;box-shadow:0 1px 0 #e6eaf2,0 8px 24px rgba(20,33,61,.08);border:1px solid #edf0f6;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:linear-gradient(180deg,#fff,#f8faff);border-radius:20px;padding:16px;border:1px solid #edf0f6;box-shadow:0 8px 22px rgba(20,33,61,.08)}
+.kpi b{display:block;font-size:26px;color:var(--brand)}
+.kpi span{color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;min-width:34px;text-align:center;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.12)}
+.n-Vp{background:var(--vp)}.n-V{background:var(--v)}.n-J{background:var(--j);color:#4a3a00}.n-R{background:var(--r)}.n-NN{background:var(--nn)}.n-abs{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=search],select,input[type=number],input[type=text]{padding:10px 13px;border:1px solid #d9dfea;border-radius:14px;background:#fff;font-size:16px;box-shadow:inset 0 2px 3px rgba(20,33,61,.06)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(47,99,214,.18)}
+input[type=search]{flex:1 1 220px}
+textarea{width:100%;min-height:120px;padding:12px;border:1px solid #d9dfea;border-radius:14px;box-shadow:inset 0 2px 3px rgba(20,33,61,.06);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+button,.btn{--sh:#142c66;padding:11px 18px;border-radius:14px;border:0;background:linear-gradient(180deg,#4a7ff0 0%,#2f63d6 45%,#1d3f8f 100%);color:#fff;font-weight:700;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  box-shadow:0 4px 0 var(--sh),0 7px 14px rgba(20,33,61,.22),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 0 rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s;position:relative;top:0;-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh),0 2px 5px rgba(20,33,61,.2),inset 0 1px 0 rgba(255,255,255,.25)}
+button.ghost,.btn.ghost{--sh:#cfd6e4;background:linear-gradient(180deg,#ffffff,#eef2f9);color:var(--brand);border:1px solid #dbe1ec;text-shadow:none;box-shadow:0 4px 0 var(--sh),0 6px 12px rgba(20,33,61,.10),inset 0 1px 0 #fff}
+button.danger{--sh:#97261f;background:linear-gradient(180deg,#f0685e,#d9463b 50%,#b8352b)}
+button.go{--sh:#0b4f28;background:linear-gradient(180deg,#38b46a,#1d9150 50%,#137a3f)}
+button.big{font-size:18px;padding:15px 24px;border-radius:18px}
+button:disabled{opacity:.45}
+.seg{display:inline-flex;background:#e3e8f2;border-radius:24px;padding:4px;gap:3px;flex-wrap:wrap;box-shadow:inset 0 2px 4px rgba(20,33,61,.10)}
+.seg button{--sh:transparent;background:transparent;color:var(--ink);padding:7px 15px;min-height:38px;border-radius:999px;box-shadow:none;text-shadow:none;font-weight:600}
+.seg button:active{transform:none;box-shadow:none}
+.seg button.on{background:linear-gradient(180deg,#4a7ff0,#1d3f8f);color:#fff;box-shadow:0 3px 0 #142c66,0 4px 8px rgba(20,33,61,.2);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tablewrap{overflow-x:auto;border-radius:20px;background:#fff;border:1px solid #edf0f6;box-shadow:0 8px 22px rgba(20,33,61,.07)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#fafbfd;cursor:pointer;user-select:none}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f6f8fc}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:6px 0 12px}
+.podium .step{flex:1;max-width:120px;text-align:center}
+.podium .blk{border-radius:10px 10px 0 0;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.podium .p1 .blk{height:86px;background:#d4a017}.podium .p2 .blk{height:64px;background:#9aa6b8}.podium .p3 .blk{height:48px;background:#b87333}
+.podium .nm{font-weight:700;font-size:13px;line-height:1.2;margin-bottom:4px}.podium .tm{font-size:12px;color:var(--muted)}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.list li .rk{width:28px;font-weight:800;color:var(--muted)}
+.list li .grow{flex:1;min-width:0}
+.list li .t{font-variant-numeric:tabular-nums;font-weight:600;min-width:48px;text-align:right}
+.bar{height:10px;background:#e8ecf5;border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--accent))}
+.stack{display:flex;height:8px;border-radius:5px;overflow:hidden;margin-top:5px;background:#eef1f7}.stack i{display:block;height:100%}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:540px;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:18px}}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kv div{background:var(--bg);border-radius:10px;padding:10px}.kv b{display:block;font-size:18px}.kv span{font-size:12px;color:var(--muted)}
+.gauge{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:20px 0 6px}.gauge i{display:block;height:100%}
+.gauge .mk{position:absolute;top:-6px;width:3px;height:28px;background:var(--ink);border-radius:2px}
+.note{padding:10px 12px;border-radius:10px;background:#fff6e8;border:1px solid #f6d7a8;font-size:13px;margin-bottom:12px}
+.note.ok{background:#eaf7ef;border-color:#bfe5cc}.note.info{background:#eef3ff;border-color:#cddaf8}
+.rowflex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:12px 0 12px 46px;position:relative;border-top:1px solid var(--line)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps li.done:before{content:"✓";background:var(--vp)}
+.race{display:flex;flex-direction:column;gap:10px}
+.race .chrono{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#e8ecf5;color:var(--muted)}
+.badge.run{background:#ffe9d2;color:#a45200}.badge.end{background:#e1f3e8;color:var(--vp)}
+#syncchip{color:#fff;text-decoration:none;flex:none;margin-left:auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap;cursor:pointer}
+#syncchip.ok:before,#syncchip.err:before,#syncchip.wait:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+#syncchip.ok:before{background:#5ee08f}#syncchip.err:before{background:#ff7a6e}#syncchip.wait:before{background:#ffd166}
+.poste{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f28c28;color:#fff;margin-left:6px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.hide{display:none!important}
+/* ---- Écran de scan ---- */
+#scan{position:fixed;inset:0;background:#0b1020;color:#fff;z-index:60;display:none;flex-direction:column}
+#scan.open{display:flex}
+#scan .sh{padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+#scan .sh .ttl{flex:1;font-weight:700}
+#scan .sh .clk{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+#scan .cnt{font-size:13px;opacity:.8}
+#vwrap{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+#vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vwrap .frame{position:absolute;left:50%;top:50%;width:min(64vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.28)}
+#vmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px}
+#flash{position:absolute;left:12px;right:12px;bottom:12px;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:700;display:none;color:#fff}
+#flash.show{display:block}
+#flash.ok{background:rgba(19,122,63,.96)}#flash.st{background:rgba(80,92,120,.97)}
+#scan.k-abs .frame,#scan.k-disp .frame{border-color:#ffb54d}#flash.warn{background:rgba(214,130,20,.96)}#flash.err{background:rgba(217,70,59,.96)}
+#flash small{display:block;font-weight:500;font-size:13px;opacity:.9}
+#scan .sb{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:auto}
+#scan .sb button{--sh:#0a0f1f;flex:1 1 0;background:linear-gradient(180deg,#33416b,#1f2a48);min-height:50px;padding:10px 6px;font-size:14px;white-space:nowrap}
+#scan .sb button.danger{--sh:#7a1e18;background:linear-gradient(180deg,#f0685e,#c23a30)}
+#scanlast{background:#111a33;max-height:118px;overflow:auto;font-size:14px}
+#scanlast div{display:flex;gap:8px;padding:6px 14px;border-top:1px solid #1d2747}
+#scanlast b{width:34px}#scanlast span.g{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---- Dossards (impression) ---- */
+#printarea{display:none}
+.bibs{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.bib{border:1px dashed #999;padding:5mm;height:68mm;display:flex;gap:4mm;align-items:center;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+.bib svg{width:46mm;height:46mm;flex:none}.bib>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.cards{grid-template-columns:85mm 85mm;justify-content:center}
+.bib.bcard{width:85mm;height:55mm;padding:4mm;gap:3.5mm;border:.3mm solid #bbb}
+.bib.bcard svg{width:37mm;height:37mm}
+.bcard .bn{font-size:13pt!important}.bcard .bp{font-size:11pt!important}.bcard .bc{font-size:8.5pt!important;margin-top:2mm}
+.bib .blogo{display:block;max-height:16mm;max-width:100%;margin-bottom:2mm}.bcard .blogo{max-height:10mm;margin-bottom:1.5mm}
+.bib .bv{font:700 9pt system-ui;color:#1d3f8f;margin-top:1mm}
+.bib .bn{font:800 15pt system-ui;line-height:1.05}.bib .bp{font:600 15pt system-ui}.bib .bc{font:500 12pt system-ui;color:#333;margin-top:3mm}
+
+/* ================= THÈME « LAGON » ================= */
+:root{--bg:#eef6f7;--ink:#0d2b3a;--muted:#5b7380;--line:#dbe8ec;--brand:#0a5c7a;--brand2:#12a4b8;--accent:#ff7a45;--sun:#ffc94a;--coral:#ff5d6c}
+body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:
+  radial-gradient(1200px 500px at 110% -10%,rgba(18,164,184,.16),transparent 60%),
+  radial-gradient(900px 400px at -10% 30%,rgba(255,122,69,.08),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3,.kpi b,.race .chrono,#scan .sh .clk{font-family:Poppins,"Nunito Sans",system-ui,sans-serif}
+h2{font-weight:800;letter-spacing:-.2px}h3{font-weight:700}
+header{position:relative;background:linear-gradient(120deg,#0a5c7a 0%,#0e86a0 48%,#16b6b8 100%);padding-bottom:34px;overflow:visible}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 200 70 400 0 600 28 S 1000 60 1200 22 V60 H0Z' fill='%23eef6f7'/%3E%3Cpath d='M0 38 C 220 70 420 14 640 36 S 1020 62 1200 34' stroke='%23ffffff' stroke-opacity='.35' stroke-width='3' fill='none'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;pointer-events:none}
+header h1{font-size:22px;font-weight:800;letter-spacing:-.3px}
+header .logo{width:54px;height:54px;border-radius:15px;box-shadow:0 6px 16px rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.35)}
+nav{gap:6px;margin-top:14px}
+nav a{border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.14);opacity:1;display:flex;gap:6px;align-items:center;transition:background .15s}
+nav a .ic{font-size:15px}
+nav a.mob{display:none}
+@media (max-width:760px){ nav a.mob{display:flex} }
+nav a:hover{background:rgba(255,255,255,.24)}
+nav a.on{background:#fff;color:var(--brand);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+main{padding-top:6px}
+/* Boutons */
+button,.btn{--sh:#07445b;background:linear-gradient(180deg,#22c3cf 0%,#12a4b8 40%,#0a7894 100%);border-radius:16px}
+button.ghost,.btn.ghost{--sh:#c9dce2;background:linear-gradient(180deg,#ffffff,#f0f7f8);color:var(--brand);border-color:#d3e4e9}
+button.go{--sh:#0b5a33;background:linear-gradient(180deg,#45d08a,#1fae66 50%,#138a4f)}
+button.danger{--sh:#a02a33;background:linear-gradient(180deg,#ff8a8f,#ff5d6c 50%,#d9404f)}
+button.big{background:linear-gradient(180deg,#ffa067,#ff7a45 45%,#e65a24);--sh:#a8401a}
+button.go.big{--sh:#0b5a33;background:linear-gradient(180deg,#45d08a,#1fae66 50%,#138a4f)}
+.seg{background:#e2eef1}
+.seg button.on{background:linear-gradient(180deg,#22c3cf,#0a7894);box-shadow:0 3px 0 #07445b,0 4px 8px rgba(10,92,122,.25)}
+input:focus,select:focus,textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(18,164,184,.2)}
+/* Cartes */
+.card{border-radius:22px;border:1px solid #e3eff2;box-shadow:0 1px 0 #e3eff2,0 10px 28px rgba(13,43,58,.07)}
+.card h3{display:flex;align-items:center;gap:8px}
+.tablewrap{border-radius:22px;border-color:#e3eff2}
+th{background:#f4fafb;color:#4d6a77}
+tbody tr:nth-child(even){background:#fafdfd}
+tbody tr:hover{background:#eaf7f8}
+/* Tuiles chiffres colorées */
+.grid.g4>.kpi{position:relative;overflow:hidden;border:0;color:#fff;box-shadow:0 10px 24px rgba(13,43,58,.14)}
+.grid.g4>.kpi b{color:#fff;font-size:28px;text-shadow:0 2px 6px rgba(0,0,0,.15)}
+.grid.g4>.kpi span{color:rgba(255,255,255,.9)}
+.grid.g4>.kpi:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.grid.g4>.kpi:nth-child(4n+1){background:linear-gradient(135deg,#16b6b8,#0a5c7a)}
+.grid.g4>.kpi:nth-child(4n+2){background:linear-gradient(135deg,#ffa067,#ff5d6c)}
+.grid.g4>.kpi:nth-child(4n+3){background:linear-gradient(135deg,#ffd166,#f39c12)}
+.grid.g4>.kpi:nth-child(4n+4){background:linear-gradient(135deg,#6c8cff,#3f4fc9)}
+.grid.g4>.kpi:nth-child(4n+3) b,.grid.g4>.kpi:nth-child(4n+3) span{color:#4a2b00;text-shadow:none}
+/* Courses */
+.race{position:relative;overflow:hidden}
+.race:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--brand2),var(--accent))}
+.race .chrono{font-size:40px;font-weight:800;background:linear-gradient(90deg,#0a5c7a,#12a4b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{background:#e3eff2;color:#4d6a77}.badge.run{background:#ffe4d6;color:#c2410c}.badge.end{background:#d9f5e6;color:#137a3f}
+.bar{background:#e2eef1;height:12px}.bar i{background:linear-gradient(90deg,#12a4b8,#ffc94a,#ff7a45)}
+.steps li:before{background:linear-gradient(135deg,#16b6b8,#0a5c7a)}
+.note.info{background:#e6f7f9;border-color:#bfe7ec}
+.podium .p1 .blk{background:linear-gradient(180deg,#ffd76a,#e0a800)}.podium .p2 .blk{background:linear-gradient(180deg,#d6dde6,#9aa6b8)}.podium .p3 .blk{background:linear-gradient(180deg,#e7a56b,#b87333)}
+.podium .blk{box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+#syncchip{background:rgba(255,255,255,.22)}
+footer{padding-bottom:30px}
+/* Écran de scan */
+#scan{background:#06212e}
+#scan .sb button{--sh:#03121a;background:linear-gradient(180deg,#1b4a5e,#0f3343)}
+#scanlast{background:#0a2a39}#scanlast div{border-top-color:#123b4d}
+#scKind{background:#0f3343!important}
+/* Mobile : barre d'onglets en bas, comme une appli */
+@media (max-width:760px){
+  header{padding-bottom:30px}
+  header nav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -6px 20px rgba(13,43,58,.12);gap:2px}
+  nav a.more{display:none}
+  nav a{flex:1 1 0;flex-direction:column;gap:1px;padding:6px 4px;background:transparent;color:#5b7380;font-size:11px;border-radius:14px}
+  nav a .ic{font-size:21px;line-height:1.1}
+  nav a.on{background:linear-gradient(180deg,#e3f6f8,#cdeff2);color:var(--brand);box-shadow:none}
+  main{padding-bottom:110px}
+  .moregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .moregrid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:18px;background:linear-gradient(180deg,#fff,#eef7f8);border:1px solid #d3e4e9;box-shadow:0 4px 0 #c9dce2;text-decoration:none;color:var(--brand);font-weight:800}
+  .moregrid a .ic{font-size:30px}
+  footer{padding-bottom:110px}
+}
+
+@media print{
+  @page{size:A4;margin:8mm}
+  body.printing>*:not(#printarea){display:none!important}
+  body.printing #printarea{display:block}
+  body:not(.printing) header nav,body:not(.printing) .filters,body:not(.printing) .noprint,body:not(.printing) button{display:none!important}
+  body:not(.printing) header{background:none;color:#000;padding:0}
+  body{background:#fff}
+  .card,.tablewrap,.kpi{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><!--__LOGO__--><div><h1 id="titre">Cross du collège</h1><div class="sub" id="soustitre"></div></div><a id="syncchip" class="hide" href="#reglages"></a></div>
+  <nav id="nav">
+    <a href="#accueil"><span class="ic">🏠</span><span>Accueil</span></a><a href="#course"><span class="ic">⏱️</span><span>Course</span></a><a href="#resultats"><span class="ic">📋</span><span>Résultats</span></a><a href="#podiums"><span class="ic">🏅</span><span>Podiums</span></a>
+    <a href="#challenge" class="more"><span class="ic">🏆</span><span>Challenge</span></a><a href="#classements" class="more"><span class="ic">📊</span><span>Classements</span></a><a href="#eleves" class="more"><span class="ic">🎽</span><span>Élèves</span></a><a href="#primaire" class="more"><span class="ic">🎒</span><span>Primaire</span></a><a href="#reglages" class="more"><span class="ic">⚙️</span><span>Réglages</span></a><a href="#plus" id="navplus" class="mob"><span class="ic">☰</span><span>Plus</span></a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<div id="scan">
+  <div class="sh">
+    <div class="ttl"><div id="scTitle"></div><div class="cnt" id="scCount"></div><div class="cnt" id="scSync"></div></div>
+    <div class="clk" id="scClock">0:00.0</div>
+  </div>
+  <div id="scKind" class="seg" style="margin:0 12px 10px;align-self:flex-start;background:#1f2a48;box-shadow:none">
+    <button data-k="arr" style="color:#fff">🏁 Arrivée</button><button data-k="abs" style="color:#fff">🚫 Absent</button><button data-k="disp" style="color:#fff">🩹 Dispensé</button>
+  </div>
+  <div id="vwrap"><video id="video" playsinline muted autoplay></video><div class="frame"></div><div id="vmsg"></div><div id="flash"></div></div>
+  <div id="scanlast"></div>
+  <div class="sb">
+    <button id="scManual">⌨︎ Manuel</button>
+    <button id="scList">📋 Arrivées</button>
+    <button id="scShare">📲 2e tél.</button>
+    <button id="scClose" class="danger">Fermer</button>
+  </div>
+</div>
+<div id="printarea"></div>
+
+<script>/*__QRGEN__*/</script>
+<script>/*__CORE__*/</script>
+<script>/*__PDF__*/</script>
+<script>
+{
+const JSQR_URL = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
+const STORE = "cross-v2";
+const EMPTY = /*__EMPTY__*/;
+let DATA, R, PUBLISHED = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap = s => String(s||"").toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const nomComplet = e => esc(String(e.nom).toUpperCase()) + " " + esc(cap(e.prenom));
+const pillCls = n => n==="V+"?"n-Vp":n?"n-"+n:"n-abs";
+const pill = e => (e.prim && e.statut==="classe") ? `<span class="pill" style="background:#12a4b8">✓</span>` : e.motif ? `<span class="pill n-NN" title="${e.motif}">${e.st==="abs"?"Abs":"Disp"}</span>` : `<span class="pill ${pillCls(e.note)}">${e.note || "—"}</span>`;
+const SEXE = {F:"Filles",M:"Garçons"};
+const NOTE_COL = {"V+":"var(--vp)","V":"var(--v)","J":"var(--j)","R":"var(--r)","NN":"var(--nn)"};
+const clone = o => JSON.parse(JSON.stringify(o));
+// ---------- Poste (propre à cet appareil) ----------
+const SYKEY = "cross-poste";
+let SY = {};
+try{ SY = JSON.parse(localStorage.getItem(SYKEY)||"{}"); }catch(e){}
+if(!SY.dev) SY.dev = "P" + Math.random().toString(36).slice(2,10);
+SY = {room:"", label:"", on:false, poste:"", offset:0, rtt:1e9, ...SY};
+const saveSY = () => { try{ localStorage.setItem(SYKEY, JSON.stringify(SY)); }catch(e){} };
+saveSY();
+const now = () => Date.now() + (SY.on ? SY.offset : 0);   // horloge recalée sur le serveur quand la synchro est active
+const posteLbl = () => SY.poste==="F" ? "Arrivée filles" : SY.poste==="M" ? "Arrivée garçons" : "";
+
+// ---------- Données ----------
+function fixup(d){
+  d.cfg = {...EMPTY.cfg, ...(d.cfg||{})}; d.meta = {...EMPTY.meta, ...(d.meta||{})};
+  d.bareme = d.bareme || clone(EMPTY.bareme); d.points = d.points || clone(EMPTY.points);
+  d.base = d.base || []; d.courses = d.courses || {};
+  return d;
+}
+function load(){
+  let d = null;
+  try{ const s = localStorage.getItem(STORE); if(s) d = JSON.parse(s); }catch(e){}
+  DATA = fixup(d || clone(PUBLISHED || EMPTY));
+  recompute();
+}
+function recompute(){
+  R = compute(DATA);
+  $("#titre").textContent = DATA.meta.titre;
+  $("#soustitre").textContent = DATA.meta.sousTitre;
+  document.title = DATA.meta.titre;
+  $("#foot").textContent = `${DATA.base.length} élèves · ${R.coureurs.length} classés · données enregistrées sur cet appareil`;
+}
+function persist(){
+  try{ localStorage.setItem(STORE, JSON.stringify(DATA)); }
+  catch(e){ alert("Impossible d'enregistrer sur cet appareil : " + e.message); }
+}
+function save(){ persist(); recompute(); route(); kickSync(); }
+const bumpSetup = () => { DATA.setupVer = now(); };
+const course = id => (DATA.courses[id] = DATA.courses[id] || {start:null, end:null, arrivees:[]});
+const RACES = () => racesFor(DATA.cfg, DATA.base);
+const raceById = id => RACES().find(r => r.id === id);
+const inRace = (r, e) => e.niveau === r.niveau && (!r.sexe || e.sexe === r.sexe) && (!r.cls || r.cls === e.classeKey);
+const primLevels = () => PRIM.filter(n => DATA.base.some(b => niveauOf(b.classe) === n));
+const allLevels = () => [...NIVEAUX, ...primLevels()];
+const raceEleves = r => R.eleves.filter(e => !e.horsBase && inRace(r, e));
+const anyStarted = () => Object.values(DATA.courses).some(c => c.start);
+
+// ---------- Utilitaires ----------
+function dl(name, txt, type="application/json"){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:type+";charset=utf-8"})); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const stamp = () => new Date().toISOString().slice(0,16).replace(/[-:T]/g,"");
+function qrSvg(text, px){
+  const m = QRGen(text, "M"), n = m.length, q = 2;
+  let d = "";
+  m.forEach((row,y)=>row.forEach((v,x)=>{ if(v) d += `M${x+q} ${y+q}h1v1h-1z`; }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*q} ${n+2*q}" ${px?`width="${px}" height="${px}"`:""} shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+function openModal(html){ $("#sheet").innerHTML = html; $("#modal").classList.add("open"); }
+function closeModal(){ $("#modal").classList.remove("open"); }
+$("#modal").onclick = ev => { if(ev.target.id==="modal") closeModal(); };
+let AC = null;
+function beep(ok){
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.frequency.value = ok ? 1250 : 330; o.connect(g); g.connect(AC.destination);
+    g.gain.setValueAtTime(.25, AC.currentTime); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + (ok?.15:.4));
+    o.start(); o.stop(AC.currentTime + (ok?.16:.42));
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate(ok?60:[80,60,80]);
+}
+
+// ---------- Vues ----------
+const V = {};
+
+V.accueil = () => {
+  const hasBase = DATA.base.length>0, started = anyStarted(), res = R.coureurs.length>0;
+  if(!res) return `
+  <div class="card"><h2 style="margin-top:0">Bienvenue 👋</h2>
+  <p class="muted">L'appli remplace le tableur et QR Stopwatch : on importe les élèves, on imprime les dossards QR, on lance chaque course et on scanne les arrivées avec le téléphone. Les résultats se calculent tout seuls.</p>
+  <ol class="steps">
+    <li class="${hasBase?"done":""}"><b>Importer les élèves</b><br><span class="small muted">Nom, prénom, classe, sexe, VMA — copier-coller depuis Pronote/Excel. ${hasBase?DATA.base.length+" élèves importés.":""}</span><br><a class="btn ghost" style="margin-top:8px" href="#eleves">Élèves & dossards</a></li>
+    <li class="${hasBase?"":""}"><b>Imprimer les dossards QR</b><br><span class="small muted">Un dossard par élève, classe par classe (A4, 8 par page).</span></li>
+    <li class="${started?"done":""}"><b>Le jour J : lancer les courses et scanner</b><br><span class="small muted">Onglet Course : « Départ ! » puis scanner chaque dossard à l'arrivée.</span><br><a class="btn ghost" style="margin-top:8px" href="#course">Course</a></li>
+    <li><b>Résultats, podiums, challenge</b><br><span class="small muted">Disponibles en direct dès les premières arrivées.</span></li>
+  </ol></div>`;
+  const c=R.coureurs.filter(e=>!e.prim), all=R.eleves.filter(e=>!e.horsBase && !e.prim);
+  const nb = n => R.eleves.filter(e=>!e.prim && e.note===n).length;
+  const best = s => c.filter(e=>e.sexe===s).sort((a,b)=>a.minutes-b.minutes)[0];
+  const bf=best("F"), bm=best("M");
+  return `
+  <div class="grid g4">
+    <div class="kpi"><b>${c.length}</b><span>arrivées classées sur ${all.length} élèves</span></div>
+    <div class="kpi"><b>${nb("V+")}</b><span>élèves en V+ (${Math.round(nb("V+")/Math.max(1,c.length)*100)} % des classés)</span></div>
+    <div class="kpi"><b>${bm?fmtTime(bm.minutes):"–"}</b><span>meilleur temps garçons${bm?" · "+nomComplet(bm):""}</span></div>
+    <div class="kpi"><b>${bf?fmtTime(bf.minutes):"–"}</b><span>meilleur temps filles${bf?" · "+nomComplet(bf):""}</span></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Courses</h3><div class="rowflex">${RACES().map(r=>{const k=course(r.id);return `<a class="btn ghost" href="#${r.prim?"primaire":"course"}">${esc(r.label)} <span class="badge ${k.end?"end":k.start?"run":""}">${k.end?"terminée":k.start?"en cours":"à venir"}</span></a>`}).join("")}</div></div>
+  <div class="card"><h3>Répartition des notes</h3>
+    <div class="stack" style="height:14px">${NOTE_ORDER.map(n=>`<i style="width:${nb(n)/Math.max(1,all.length)*100}%;background:${NOTE_COL[n]}"></i>`).join("")}</div>
+    <div class="rowflex small" style="margin-top:8px">${NOTE_ORDER.map(n=>`<span><span class="pill ${pillCls(n)}">${n}</span> ${nb(n)}</span>`).join("")}<span class="muted">(dont ${R.eleves.filter(e=>e.st==="abs"&&e.motif).length} absents, ${R.eleves.filter(e=>e.st==="disp"&&e.motif).length} dispensés)</span><span><span class="pill n-abs">—</span> ${all.filter(e=>!e.note).length} sans arrivée</span></div></div>
+  <h2>🏆 Challenge des classes (en tête)</h2>
+  <div class="grid g4">${NIVEAUX.map(n=>{const w=(R.challenge[n]||[]).filter(c=>c.rang===1&&c.score>0);return `<a class="kpi" style="text-decoration:none;color:inherit" href="#challenge"><span>Niveau ${n}</span><b style="font-size:20px">${w.map(c=>esc(c.label)).join(" & ")||"–"}</b><span>${w[0]?w[0].score+" pts":""}</span></a>`}).join("")}</div>`;
+};
+
+// ----- Course -----
+let tick = null;
+V.course = () => {
+  if(!DATA.base.length) return `<div class="note">Commence par importer les élèves dans <a href="#eleves">Élèves & dossards</a>.</div>`;
+  return `
+  <div class="card"><h3>Ce poste d'arrivée</h3>
+    <div class="seg">${[["","Toutes les arrivées"],["F","Arrivée filles"],["M","Arrivée garçons"]].map(([v,l])=>`<button class="${SY.poste===v?"on":""}" onclick="setPoste('${v}')">${l}</button>`).join("")}</div>
+    <p class="small muted" style="margin:8px 0 0">${SY.on?`🔄 Synchronisé avec la course <b>${esc(SY.room)}</b> : les arrivées des autres postes apparaissent ici en direct.`:`Synchronisation désactivée. Pour 2 postes (filles + garçons) en direct : <a href="#reglages">Réglages → Synchronisation</a>.`}</p></div>
+  <div class="card"><h3>📋 Avant la course : absents et dispensés</h3>
+    <p class="small muted" style="margin-top:0">Scanne les dossards ou cartes des élèves absents ou dispensés, tous niveaux confondus : chacun est rangé automatiquement dans sa course. Tu peux le faire bien avant le départ.</p>
+    <div class="rowflex"><button onclick="preScan('disp')">🩹 Scanner les dispensés</button><button onclick="preScan('abs')">🚫 Scanner les absents</button></div>
+    <p class="small muted" style="margin:8px 0 0">${(()=>{let a=0,d=0;Object.values(DATA.courses).forEach(c=>c.arrivees.forEach(x=>{if(x.st==="abs")a++;if(x.st==="disp")d++;}));return `Déjà notés : ${a} absent${a>1?"s":""}, ${d} dispensé${d>1?"s":""}.`;})()}</p>
+  </div>
+  <div class="rowflex" style="margin-bottom:14px"><button onclick="shareSync()">📲 Ajouter une tablette</button><button class="ghost" onclick="joinRace()">📷 Rejoindre (scanner le QR)</button><span class="small muted">Départs : ${DATA.cfg.departs==="separes"?"filles et garçons séparés":"un départ par niveau (F + G)"} — modifiable dans Réglages.</span></div>
+  <div class="grid g2">${RACES().filter(r=>!r.prim).map(raceCard).join("")}</div>`;
+};
+function raceCard(r){
+    const k = course(r.id), n = raceEleves(r).length, a = k.arrivees.filter(x=>!x.st).length, ab = k.arrivees.filter(x=>x.st).length;
+    const st = k.end?"end":k.start?"run":"";
+    return `<div class="card race">
+      <div class="rowflex" style="justify-content:space-between"><h3 style="margin:0">${esc(r.label)}${r.prim?` <span class="small muted" style="font-weight:600">· ${primDist(DATA.cfg,r.niveau)} m</span>`:""}</h3><span class="badge ${st}">${k.end?"Terminée":k.start?"En cours":"À venir"}</span></div>
+      <div class="chrono" data-race="${r.id}">${k.start?fmtTime(((k.end||now())-k.start)/60000,true):"0:00.0"}</div>
+      <div class="small muted">${a} arrivée${a>1?"s":""} · ${ab} absent${ab>1?"s":""}/dispensé${ab>1?"s":""} · <b>${Math.max(0,n-a-ab)} restant${n-a-ab>1?"s":""}</b> sur ${n}${k.start?" · départ à "+new Date(k.start).toLocaleTimeString("fr-FR"):""}</div>
+      <div class="bar"><i style="width:${n?(a+ab)/n*100:0}%"></i></div>
+      <div class="rowflex">
+        <button class="ghost" onclick="openScan('${r.id}','abs')">🚫 Absents / dispensés</button>
+        ${!k.start?`<button class="go big" onclick="startRace('${r.id}')">▶︎ Départ !</button>`:
+          `<button class="big" onclick="openScan('${r.id}')">📷 Scanner les arrivées</button>
+           ${k.end?`<button class="ghost" onclick="reopenRace('${r.id}')">Rouvrir</button>`:`<button class="ghost" onclick="endRace('${r.id}')">■ Terminer</button>`}
+           <button class="ghost" onclick="resetRace('${r.id}')">Réinitialiser</button>`}
+      </div></div>`;
+}
+function startTick(){
+  clearInterval(tick);
+  tick = setInterval(()=>{
+    document.querySelectorAll(".chrono[data-race]").forEach(el=>{ const k=DATA.courses[el.dataset.race]; if(k&&k.start&&!k.end) el.textContent = fmtTime((now()-k.start)/60000,true); });
+    if(SC.race){ const k=course(SC.race); if(k.start) $("#scClock").textContent = fmtTime(((k.end||now())-k.start)/60000,true); }
+    drawSyncChip();
+  },100);
+}
+window.setPoste = v => { SY.poste = v; saveSY(); route(); };
+window.startRace = id => {
+  const r = raceById(id);
+  if(!confirm(`Donner le départ : ${r.label} ?\nLe chrono démarre maintenant.`)) return;
+  const k = course(id); k.start = now(); k.startVer = now(); k.end = null; k.endVer = now(); k.arrivees = k.arrivees||[];
+  if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  save(); openScan(id);
+};
+window.endRace = id => { if(!confirm("Terminer cette course ? Tu pourras la rouvrir pour un retardataire.")) return; const k=course(id); k.end = now(); k.endVer = now(); save(); };
+window.reopenRace = id => { const k=course(id); k.end = null; k.endVer = now(); save(); };
+window.resetRace = id => {
+  const k = course(id);
+  if(!confirm(`Réinitialiser « ${raceById(id).label} » ?\nLe départ et les ${k.arrivees.length} arrivées seront effacés.`)) return;
+  if(k.arrivees.length && prompt("Pour confirmer, tape EFFACER") !== "EFFACER") return;
+  resetCourse(id); save();
+};
+function resetCourse(id){
+  const k = course(id), t = now();
+  k.tomb = k.tomb || {};
+  k.arrivees.forEach(a => k.tomb[keyFromCode(a.code)] = t);
+  k.arrivees = []; k.start = null; k.startVer = t; k.end = null; k.endVer = t;
+}
+
+// ----- Résultats -----
+let RS = {q:"",niv:"",cls:"",sexe:"",note:"",sort:"minutes",dir:1};
+V.resultats = () => {
+  if(!DATA.base.length && !R.eleves.length) return `<div class="note">Aucun élève pour l'instant. <a href="#eleves">Importer les élèves</a>.</div>`;
+  const classes = Object.values(R.classes).filter(c=>!RS.niv||c.niveau===RS.niv).sort((a,b)=>a.key.localeCompare(b.key));
+  return `
+  <div class="filters">
+    <input type="search" id="q" placeholder="Rechercher un élève…" value="${esc(RS.q)}">
+    <select id="fniv"><option value="">Tous niveaux</option>${allLevels().map(n=>`<option ${RS.niv===n?"selected":""}>${n}</option>`).join("")}</select>
+    <select id="fcls"><option value="">Toutes classes</option>${classes.map(c=>`<option value="${esc(c.key)}" ${RS.cls===c.key?"selected":""}>${esc(c.label)}</option>`).join("")}</select>
+    <select id="fsexe"><option value="">F + G</option><option value="F" ${RS.sexe==="F"?"selected":""}>Filles</option><option value="M" ${RS.sexe==="M"?"selected":""}>Garçons</option></select>
+    <select id="fnote"><option value="">Toutes notes</option>${[...NOTE_ORDER,"Absent","Dispensé","Sans arrivée"].map(n=>`<option ${RS.note===n?"selected":""}>${n}</option>`).join("")}</select>
+    <button class="ghost noprint" onclick="exportCSV()">⬇︎ CSV</button><button class="ghost noprint" onclick="print()">🖨 Imprimer</button>
+  </div>
+  <div class="small muted" id="count" style="margin-bottom:8px"></div>
+  <div class="tablewrap"><table><thead><tr>
+    ${[["nom","Élève"],["classe","Classe"],["sexe","Sexe"],["vma","VMA","num"],["minutes","Temps","num"],["note","Note"],["points","Pts","num"],["rangNivSexe","Rang niv.","num"],["rangClasse","Rang classe","num"]]
+      .map(([k,l,c])=>`<th class="${c||""}" data-k="${k}">${l}${RS.sort===k?(RS.dir>0?" ▲":" ▼"):""}</th>`).join("")}
+  </tr></thead><tbody id="tb"></tbody></table></div>`;
+};
+function filtered(){
+  const q = RS.q.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"");
+  return R.eleves.filter(e=>{
+    if(RS.niv && e.niveau!==RS.niv) return false;
+    if(RS.cls && e.classeKey!==RS.cls) return false;
+    if(RS.sexe && e.sexe!==RS.sexe) return false;
+    if(RS.note && (RS.note==="Sans arrivée" ? e.note : RS.note==="Absent"||RS.note==="Dispensé" ? e.motif!==RS.note : e.note!==RS.note)) return false;
+    if(q){ const h=(e.nom+" "+e.prenom+" "+e.nom).toLowerCase().normalize("NFD").replace(/\p{M}/gu,""); if(!h.includes(q)) return false; }
+    return true;
+  }).sort((a,b)=>{
+    const k=RS.sort; let x=a[k], y=b[k];
+    if(k==="note"){x=NOTE_ORDER.indexOf(x);y=NOTE_ORDER.indexOf(y);if(x<0)x=9;if(y<0)y=9;}
+    if(k==="minutes"){ x=a.statut==="classe"?x:1e9+(a.note?0:1); y=b.statut==="classe"?y:1e9+(b.note?0:1); }
+    if(x==null) x = typeof y==="string"?"~":1e9; if(y==null) y = typeof x==="string"?"~":1e9;
+    return (x<y?-1:x>y?1:0)*RS.dir || String(a.nom).localeCompare(b.nom);
+  });
+}
+function drawTable(){
+  const list = filtered();
+  $("#count").textContent = `${list.length} élève${list.length>1?"s":""}`;
+  $("#tb").innerHTML = list.map(e=>`<tr data-id="${e.id}">
+    <td><b>${nomComplet(e)}</b>${e.horsBase?' <span class="badge">hors base</span>':""}</td><td>${esc(e.classe)}</td><td>${e.sexe==="F"?"F":"G"}</td>
+    <td class="num">${e.vma??""}</td><td class="num">${e.minutes!=null?fmtTime(e.minutes):"–"}</td>
+    <td>${pill(e)}</td><td class="num">${e.points}</td><td class="num">${e.rangNivSexe??""}</td><td class="num">${e.rangClasse??""}</td></tr>`).join("");
+}
+function bindResultats(){
+  const upd = () => { RS.q=$("#q").value; RS.cls=$("#fcls").value; RS.sexe=$("#fsexe").value; RS.note=$("#fnote").value; drawTable(); };
+  $("#q").oninput = upd; ["#fcls","#fsexe","#fnote"].forEach(s=>$(s).onchange=upd);
+  $("#fniv").onchange = () => { RS.niv=$("#fniv").value; RS.cls=""; route(); };
+  document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k; RS.dir = RS.sort===k?-RS.dir:(k==="points"?-1:1); RS.sort=k; route();});
+  $("#tb").onclick = ev => { const tr = ev.target.closest("tr[data-id]"); if(tr) fiche(+tr.dataset.id); };
+  drawTable();
+}
+window.exportCSV = all => {
+  const list = all ? R.eleves : filtered();
+  const head = ["Nom","Prénom","Classe","Niveau","Sexe","VMA","Temps","Note","Points","Rang niveau/sexe","Rang classe","Rang scratch niveau","Rang général sexe"];
+  const body = list.map(e=>[e.nom,e.prenom,e.classe,e.niveau,e.sexe==="F"?"F":"G",e.vma??"",e.minutes!=null?fmtTime(e.minutes,true):"",e.motif||e.note||"Sans arrivée",e.points,e.rangNivSexe??"",e.rangClasse??"",e.rangNiveau??"",e.rangGeneral??""]);
+  dl("resultats_cross.csv","﻿"+[head,...body].map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv");
+};
+
+// ----- Podiums / challenge / classements -----
+let PS = {niv:"6e"};
+const podiumBlock = (list, title) => {
+  if(!list.length) return `<div class="card"><h3>${title}</h3><p class="muted small">Pas encore d'arrivée.</p></div>`;
+  const t=list.slice(0,3), rest=list.slice(3,10);
+  const step = (e,i) => e?`<div class="step p${i+1}" onclick="fiche(${e.id})" style="cursor:pointer"><div class="nm">${nomComplet(e)}</div><div class="tm">${esc(e.classe)} · ${fmtTime(e.minutes)}</div><div class="blk">${i+1}</div></div>`:`<div class="step"></div>`;
+  return `<div class="card"><h3>${title}</h3><div class="podium">${step(t[1],1)}${step(t[0],0)}${step(t[2],2)}</div>
+    <ul class="list">${rest.map((e,i)=>`<li onclick="fiche(${e.id})"><span class="rk">${i+4}</span><span class="grow">${nomComplet(e)} <span class="muted small">${esc(e.classe)}</span></span><span class="t">${fmtTime(e.minutes)}</span></li>`).join("")}</ul></div>`;
+};
+V.podiums = () => {
+  const opts=[...NIVEAUX,"Général"], sel=PS.niv;
+  const pick = s => R.coureurs.filter(e=>e.sexe===s && (sel==="Général"?!e.prim:e.niveau===sel)).sort((a,b)=>a.minutes-b.minutes);
+  return `<div class="filters"><div class="seg">${opts.map(o=>`<button class="${o===sel?"on":""}" onclick="PS.niv='${o}';route()">${o}</button>`).join("")}</div><button class="ghost noprint" onclick="print()">🖨 Imprimer</button></div>
+  <div class="grid g2">${podiumBlock(pick("F"),`${sel} — Filles`)}${podiumBlock(pick("M"),`${sel} — Garçons`)}</div>`;
+};
+window.PS = PS;
+V.challenge = () => {
+  const max = R.cfg.nbPris*DATA.points["V+"];
+  return `<div class="note">Score = somme des points des <b>${R.cfg.nbPris} meilleurs élèves</b> de la classe (V+ = ${DATA.points["V+"]}, V = ${DATA.points.V}, J = ${DATA.points.J}, R = ${DATA.points.R}, NN = ${DATA.points.NN}). Maximum : ${max} pts.</div>
+  <div class="grid g2">${NIVEAUX.filter(n=>(R.challenge[n]||[]).length).map(n=>`<div class="card"><h3>Niveau ${n}</h3><ul class="list">${R.challenge[n].map(c=>`<li onclick="goClass('${n}','${esc(c.key)}')">
+    <span class="rk">${c.score?(c.rang===1?"🥇":c.rang===2?"🥈":c.rang===3?"🥉":c.rang):"–"}</span>
+    <span class="grow"><b>${esc(c.label)}</b> <span class="muted small">· ${c.partants}/${c.effectif} classés</span>
+      <div class="bar"><i style="width:${c.score/max*100}%"></i></div>
+      <div class="stack">${NOTE_ORDER.map(k=>`<i style="width:${c.repart[k]/c.effectif*100}%;background:${NOTE_COL[k]}"></i>`).join("")}</div></span>
+    <span class="t">${c.score}</span></li>`).join("")}</ul></div>`).join("") || `<p class="muted">Aucune classe.</p>`}</div>`;
+};
+window.goClass = (n,k) => { RS={...RS,niv:n,cls:k,q:"",sexe:"",note:"",sort:"points",dir:-1}; location.hash="resultats"; };
+let CS = {vue:"Général F"};
+V.classements = () => {
+  const opts=["Général F","Général G",...NIVEAUX], v=CS.vue;
+  let list = v==="Général F"?R.coureurs.filter(e=>e.sexe==="F"&&!e.prim):v==="Général G"?R.coureurs.filter(e=>e.sexe==="M"&&!e.prim):R.coureurs.filter(e=>e.niveau===v);
+  list = list.slice().sort((a,b)=>a.minutes-b.minutes);
+  return `<div class="filters"><div class="seg">${opts.map(o=>`<button class="${o===v?"on":""}" onclick="CS.vue='${o}';route()">${o}</button>`).join("")}</div><button class="ghost noprint" onclick="print()">🖨 Imprimer</button></div>
+  <h2>Classement scratch — ${v}</h2>
+  ${list.length?`<div class="tablewrap"><table><thead><tr><th class="num">Place</th><th>Élève</th><th>Classe</th><th>Sexe</th><th class="num">Temps</th><th>Note</th></tr></thead><tbody>
+  ${list.map((e,i)=>`<tr onclick="fiche(${e.id})"><td class="num"><b>${i+1}</b></td><td>${nomComplet(e)}</td><td>${esc(e.classe)}</td><td>${e.sexe==="F"?"F":"G"}</td><td class="num">${fmtTime(e.minutes)}</td><td>${pill(e)}</td></tr>`).join("")}
+  </tbody></table></div>`:`<p class="muted">Pas encore d'arrivée.</p>`}`;
+};
+window.CS = CS;
+
+
+// ----- Onglet École primaire -----
+let PV = {niv:"", vue:"F"};
+V.primaire = () => {
+  const lv = primLevels(), c = DATA.cfg;
+  const started = RACES().some(r=>r.prim && course(r.id).start);
+  const reglages = `<details class="card" ${lv.length?"":"open"}><summary style="cursor:pointer;font-weight:800;font-family:Poppins,sans-serif">⚙️ Réglages du primaire</summary>
+    <div class="grid g2" style="margin-top:12px">
+      <label class="small">Départs<br><select id="pdep" ${started?"disabled":""} style="width:100%">
+        <option value="niveau" ${(c.primDeparts||"niveau")==="niveau"?"selected":""}>Un départ par niveau (ex. tous les CM2 ensemble)</option>
+        <option value="classe" ${c.primDeparts==="classe"?"selected":""}>Un départ par classe (CM2 A, CM2 B…)</option>
+        <option value="niveau-sexe" ${c.primDeparts==="niveau-sexe"?"selected":""}>Par niveau, filles et garçons séparés</option></select></label>
+      <label class="small">Challenge : nombre d'élèves comptés par classe<br><input type="number" id="pnb" min="1" value="${+c.primNb||6}"></label>
+      ${(lv.length?lv:PRIM).map(n=>`<label class="small">Distance ${n} (m)<br><input type="number" step="50" min="100" data-pd="${n}" value="${primDist(c,n)}"></label>`).join("")}
+    </div>
+    ${started?`<p class="small muted">Les départs ne peuvent plus changer : une course du primaire est lancée.</p>`:""}
+    <div style="margin-top:10px"><button onclick="savePrim()">Enregistrer</button></div></details>`;
+  if(!lv.length) return `<div class="card"><h2 style="margin-top:0">🎒 École primaire</h2>
+    <p class="muted">Aucun élève de primaire pour l'instant. Importe-les dans <a href="#eleves">Élèves & dossards</a> comme les collégiens (Nom · Prénom · Classe · Sexe · VMA), avec des classes nommées <b>CP, CE1, CE2, CM1 ou CM2</b> — par exemple « CM2 A », « CM2 B », « CM2 C ». La VMA est facultative.</p>
+    <p class="small muted">Ensuite : dossards ou cartes QR, départ et scan exactement comme au collège. Classements au temps, sans note.</p></div>${reglages}`;
+  if(!PV.niv || !lv.includes(PV.niv)) PV.niv = lv[lv.length-1];
+  const n = PV.niv, list = R.coureurs.filter(e=>e.niveau===n).sort((a,b)=>a.minutes-b.minutes);
+  const pick = s => list.filter(e=>e.sexe===s);
+  const ch = R.primChallenge[n] || [], N = +c.primNb||6;
+  return `
+  <div class="card"><h3>🎒 Courses du primaire</h3>
+    <p class="small muted" style="margin-top:0">${(c.primDeparts||"niveau")==="classe"?"Un départ par classe.":c.primDeparts==="niveau-sexe"?"Un départ par niveau, filles et garçons séparés.":"Un départ par niveau : toutes les classes du même niveau partent ensemble."} Pas de note : classement au temps.</p>
+    <div class="rowflex"><button onclick="preScan('disp')">🩹 Dispensés</button><button onclick="preScan('abs')">🚫 Absents</button><button class="ghost" onclick="shareSync()">📲 Ajouter une tablette</button></div>
+  </div>
+  <div class="grid g2">${RACES().filter(r=>r.prim).map(raceCard).join("")}</div>
+  <div class="card"><h3>🎽 QR codes du primaire</h3>
+    <p class="small muted" style="margin-top:0">Dossards ou cartes de visite pour les classes de primaire${DATA.meta.logo&&DATA.meta.logoOn!==false?", avec le logo":""}. Le même QR sert pour l'arrivée, les absents et les dispensés.</p>
+    <div class="rowflex"><select id="pbibsel"><option value="prim">Tout le primaire (${DATA.base.filter(b=>isPrim(niveauOfB(b))).length})</option>${lv.map(x=>`<option value="niv:${x}">Niveau ${x}</option>`).join("")}${[...new Set(DATA.base.filter(b=>isPrim(niveauOfB(b))).map(b=>classKey(b.classe)))].sort().map(k=>`<option value="cls:${esc(k)}">${esc((DATA.base.find(b=>classKey(b.classe)===k)||{}).classe||k)}</option>`).join("")}</select></div>
+    <div class="rowflex" style="margin-top:10px"><button onclick="pdfBibs('pbibsel','dossard')">🏃 Dossards PDF</button><button onclick="pdfBibs('pbibsel','carte')">💳 Cartes PDF</button><button class="ghost" onclick="printBibs('pbibsel','carte')">🖨 Imprimer les cartes</button></div>
+  </div>
+  <h2 style="margin-top:22px">Résultats</h2>
+  <div class="filters"><div class="seg">${lv.map(o=>`<button class="${o===n?"on":""}" onclick="PV.niv='${o}';route()">${o}</button>`).join("")}</div><button class="ghost noprint" onclick="print()">🖨 Imprimer</button></div>
+  <div class="grid g2">${podiumBlock(pick("F"),`${n} — Filles`)}${podiumBlock(pick("M"),`${n} — Garçons`)}</div>
+  <div class="card"><h3>🏆 Challenge des classes — ${n}</h3>
+    <p class="small muted" style="margin-top:0">Total des places (classement du niveau) des <b>${N} premiers</b> de chaque classe : <b>le plus petit total gagne</b>, comme au cross-country.</p>
+    ${ch.length?`<ul class="list">${ch.map(k=>`<li onclick="RS={...RS,niv:'${n}',cls:'${esc(k.key)}',q:'',sexe:'',note:'',sort:'minutes',dir:1};location.hash='resultats'">
+      <span class="rk">${k.rang===1?"🥇":k.rang===2?"🥈":k.rang===3?"🥉":k.rang||"–"}</span>
+      <span class="grow"><b>${esc(k.label)}</b> <span class="muted small">· ${k.partants}/${k.effectif} classés</span>
+        <div class="small muted">${k.places.length?"Places : "+k.places.join(" + "):"Pas encore d'arrivée"}${k.complet?"":` · <span style="color:var(--accent)">moins de ${N} arrivés</span>`}${k.moyenne!=null?" · temps moyen "+fmtTime(k.moyenne):""}</div></span>
+      <span class="t">${k.places.length?k.total:"–"}</span></li>`).join("")}</ul>`:`<p class="muted small">Pas encore d'arrivée.</p>`}
+  </div>
+  <div class="filters" style="margin-top:6px"><div class="seg">${[["F","Filles"],["M","Garçons"],["T","Tous"]].map(([v,l])=>`<button class="${PV.vue===v?"on":""}" onclick="PV.vue='${v}';route()">${l}</button>`).join("")}</div></div>
+  ${(()=>{const L=PV.vue==="T"?list:pick(PV.vue);return L.length?`<div class="tablewrap"><table><thead><tr><th class="num">Place</th><th>Élève</th><th>Classe</th><th>Sexe</th><th class="num">Temps</th><th class="num">km/h</th></tr></thead><tbody>
+    ${L.map((e,i)=>`<tr onclick="fiche(${e.id})"><td class="num"><b>${i+1}</b></td><td>${nomComplet(e)}</td><td>${esc(e.classe)}</td><td>${e.sexe==="F"?"F":"G"}</td><td class="num">${fmtTime(e.minutes)}</td><td class="num">${(e.distance/1000/(e.minutes/60)).toFixed(1)}</td></tr>`).join("")}
+    </tbody></table></div>`:`<p class="muted">Pas encore d'arrivée.</p>`;})()}
+  ${reglages}`;
+};
+window.PV = PV;
+window.savePrim = () => {
+  const c = DATA.cfg;
+  if(!RACES().some(r=>r.prim && course(r.id).start)) c.primDeparts = $("#pdep").value;
+  c.primNb = Math.max(1, +$("#pnb").value || 6);
+  c.primDist = {...(c.primDist||{})};
+  document.querySelectorAll("[data-pd]").forEach(i=>{ const v=+i.value; if(v>0) c.primDist[i.dataset.pd]=v; });
+  bumpSetup(); save(); alert("Réglages du primaire enregistrés ✔");
+};
+
+// ----- Élèves & dossards -----
+let ES = {cls:""};
+let BF = "dossard";
+try{ BF = localStorage.getItem("cross-bibfmt") || "dossard"; }catch(e){}
+V.eleves = () => {
+  const classes = [...new Set(DATA.base.map(b=>classKey(b.classe)))].sort();
+  const label = k => (DATA.base.find(b=>classKey(b.classe)===k)||{}).classe || k;
+  const list = DATA.base.map((b,i)=>({...b,i})).filter(b=>!ES.cls||classKey(b.classe)===ES.cls).sort((a,b)=>classKey(a.classe).localeCompare(classKey(b.classe))||ascii(a.nom).localeCompare(ascii(b.nom)));
+  const perNiv = allLevels().map(n=>`${n} : ${DATA.base.filter(b=>niveauOfB(b)===n).length}`).join(" · ");
+  return `
+  <div class="card"><h3>Importer des élèves</h3>
+    <p class="small muted">Dans Excel ou l'export Pronote, sélectionne les colonnes <b>Nom · Prénom · Classe · Sexe · VMA</b> (dans cet ordre, sans l'en-tête), copie et colle ci-dessous. Sexe : « F », « Féminin », « M », « G » ou « Masculin ». <b>Primaire</b> : classes « CP », « CE1 », « CE2 », « CM1 », « CM2 » (ex. « CM2 A »), VMA facultative.</p>
+    <textarea id="tbase" placeholder="DUPONT	Léa	6E Bleue	Féminin	11&#10;MARTIN	Hugo	6E Bleue	Masculin	12"></textarea>
+    <div class="rowflex" style="margin-top:8px">
+      <button onclick="importBase(false)">Ajouter à la base</button>
+      <button class="ghost" onclick="importBase(true)">Remplacer toute la base</button>
+      <label class="btn ghost">📄 Fichier CSV/TXT<input type="file" accept=".csv,.txt,.tsv" id="fbase" class="hide"></label>
+      <button class="ghost" onclick="editEleve(-1)">＋ Un élève</button>
+      <button class="go" onclick="addByScan()">📷 Ajouter en scannant un QR</button>
+    </div>
+  </div>
+  ${DATA.base.length?`
+  <div class="card"><h3>Dossards & cartes QR</h3>
+    <p class="small muted">Le QR contient « CLASSE NOM PRÉNOM SEXE VMA » : les anciens dossards QR Stopwatch restent compatibles.</p>
+    <div class="seg" id="bibfmt" style="margin-bottom:10px">
+      <button data-f="dossard" class="${BF==="dossard"?"on":""}">🏃 Dossards · 8 par A4</button>
+      <button data-f="carte" class="${BF==="carte"?"on":""}">💳 Cartes de visite · 10 par A4</button>
+    </div>
+    <div class="rowflex" style="margin-bottom:10px;padding:10px;border:1px dashed #cfd6e4;border-radius:14px">
+      ${DATA.meta.logo?`<img src="${DATA.meta.logo.src}" alt="Logo du collège" style="height:44px;max-width:120px;object-fit:contain;background:#fff;border-radius:6px">`:`<span class="small muted">Logo du collège : aucun</span>`}
+      <label class="btn ghost">🏫 ${DATA.meta.logo?"Changer le logo":"Ajouter le logo du collège"}<input type="file" accept="image/*" id="flogo" class="hide"></label>
+      ${DATA.meta.logo?`<label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="logoon" ${DATA.meta.logoOn!==false?"checked":""} style="width:20px;height:20px"> Afficher sur ${BF==="carte"?"les cartes":"les dossards"}</label><button class="ghost" onclick="delLogo()" style="min-height:36px;padding:6px 12px">Retirer</button>`:""}
+    </div>
+    <p class="small muted" style="margin:0 0 10px">${BF==="carte"?"Format 85 × 55 mm : QR + nom, prénom, classe et VMA.":"Grand format à épingler sur le maillot : QR + nom, prénom et classe."}</p>
+    <div class="rowflex"><select id="bibsel"><option value="">Tous les élèves (${DATA.base.length})</option>${primLevels().length?`<option value="prim">Tout le primaire (${DATA.base.filter(b=>isPrim(niveauOfB(b))).length})</option>`:""}${allLevels().map(n=>`<option value="niv:${n}">Niveau ${n}</option>`).join("")}${classes.map(k=>`<option value="cls:${esc(k)}">${esc(label(k))}</option>`).join("")}</select>
+    <button onclick="pdfBibs()">📄 ${BF==="carte"?"Cartes":"Dossards"} en PDF</button><button class="ghost" onclick="printBibs()">🖨 Imprimer</button></div>
+    <p class="small muted" style="margin:8px 0 0">Sur iPhone/iPad, le PDF s'ouvre avec le bouton Partager : choisis « Imprimer » ou « Enregistrer dans Fichiers ».</p>
+  </div>
+  <div class="filters"><select id="ecls"><option value="">Toutes les classes (${DATA.base.length} élèves)</option>${classes.map(k=>`<option value="${esc(k)}" ${ES.cls===k?"selected":""}>${esc(label(k))} (${DATA.base.filter(b=>classKey(b.classe)===k).length})</option>`).join("")}</select><span class="small muted">${perNiv}</span></div>
+  <div class="tablewrap"><table><thead><tr><th>Nom</th><th>Prénom</th><th>Classe</th><th>Sexe</th><th class="num">VMA</th></tr></thead><tbody id="etb">
+  ${list.map(b=>`<tr data-i="${b.i}"><td><b>${esc(String(b.nom).toUpperCase())}</b></td><td>${esc(cap(b.prenom))}</td><td>${esc(b.classe)}</td><td>${sexeLbl(b.sexe)}</td><td class="num">${b.vma??'<span style="color:var(--r)">?</span>'}</td></tr>`).join("")}
+  </tbody></table></div>`:""}`;
+};
+const niveauOfB = b => niveauOf(b.classe);
+const sexeLbl = s => ascii(s).charAt(0)==="F"?"F":"G";
+function bindEleves(){
+  const f=$("#fbase"); if(f) f.onchange = ev => { const x=ev.target.files[0]; if(x) x.text().then(t=>{ $("#tbase").value=t; }); };
+  const s=$("#ecls"); if(s) s.onchange = () => { ES.cls = s.value; route(); };
+  const fl=$("#flogo"); if(fl) fl.onchange = ev => { const x=ev.target.files[0]; if(x) setLogo(x); };
+  const lo=$("#logoon"); if(lo) lo.onchange = () => { DATA.meta.logoOn = lo.checked; bumpSetup(); save(); };
+  const bf=$("#bibfmt"); if(bf) bf.onclick = ev => { const b=ev.target.closest("button[data-f]"); if(!b) return; const sel=$("#bibsel").value; BF=b.dataset.f; try{ localStorage.setItem("cross-bibfmt",BF); }catch(e){} route(); $("#bibsel").value=sel; };
+  const tb=$("#etb"); if(tb) tb.onclick = ev => { const tr=ev.target.closest("tr[data-i]"); if(tr) editEleve(+tr.dataset.i); };
+}
+function parseRows(t){
+  return t.split(/\r?\n/).map(l=>l.split(/\t|;/).map(x=>x.trim().replace(/^"|"$/g,""))).filter(r=>r.filter(Boolean).length>=3);
+}
+window.importBase = replace => {
+  let rows = parseRows($("#tbase").value).filter(r=>!/^nom$/i.test(r[0]));
+  const bad = rows.filter(r=>r.length<4 || niveauOfB({classe:r[2]})==="?");
+  rows = rows.filter(r=>!bad.includes(r));
+  if(!rows.length) return alert("Aucune ligne valide. Format attendu : Nom ⇥ Prénom ⇥ Classe ⇥ Sexe ⇥ VMA");
+  const neu = rows.map(r=>({nom:r[0],prenom:r[1],classe:r[2],sexe:/^f/i.test(r[3])?"F":"M",vma:r[4]?+r[4].replace(",","."):null}));
+  if(replace){
+    if(anyStarted() && !confirm("Des courses ont déjà des arrivées. Remplacer la base quand même ?")) return;
+    if(!confirm(`Remplacer la base par ${neu.length} élèves ?`)) return;
+    DATA.base = neu;
+  } else {
+    const keys = new Set(DATA.base.map(keyOfEleve));
+    let dup=0; neu.forEach(b=>{ const k=keyOfEleve(b); if(keys.has(k)){ dup++; const i=DATA.base.findIndex(x=>keyOfEleve(x)===k); DATA.base[i].vma=b.vma??DATA.base[i].vma; } else { DATA.base.push(b); keys.add(k); } });
+    if(dup) alert(`${dup} élève(s) déjà présents : VMA mise à jour.`);
+  }
+  bumpSetup(); save();
+  if(bad.length) alert(`${bad.length} ligne(s) ignorée(s) (classe ou colonnes non reconnues) :\n` + bad.slice(0,8).map(r=>r.join(" | ")).join("\n"));
+};
+window.editEleve = i => {
+  const b = i>=0 ? DATA.base[i] : {nom:"",prenom:"",classe:"",sexe:"F",vma:""};
+  openModal(`<h2 style="margin-top:0">${i>=0?"Modifier l'élève":"Ajouter un élève"}</h2>
+    <div class="grid g2">
+      <label class="small">Nom<br><input type="text" id="en" value="${esc(b.nom)}" style="width:100%"></label>
+      <label class="small">Prénom<br><input type="text" id="ep" value="${esc(b.prenom)}" style="width:100%"></label>
+      <label class="small">Classe (ex. 6E Bleue)<br><input type="text" id="ec" value="${esc(b.classe)}" style="width:100%"></label>
+      <label class="small">Sexe<br><select id="es" style="width:100%"><option value="F" ${sexeLbl(b.sexe)==="F"?"selected":""}>Fille</option><option value="M" ${sexeLbl(b.sexe)==="G"?"selected":""}>Garçon</option></select></label>
+      <label class="small">VMA (km/h)<br><input type="number" step="0.5" id="ev" value="${esc(b.vma??"")}" style="width:100%"></label>
+    </div>
+    ${i>=0?`<p class="small muted">Si tu modifies le nom, la classe ou le sexe, réimprime son dossard. La VMA peut changer sans réimpression.</p>
+    <div style="text-align:center;margin:10px 0">${qrSvg(qrCode(b),150)}<div class="small muted">${esc(qrCode(b))}</div></div>`:""}
+    <div class="rowflex" style="justify-content:space-between;margin-top:12px">
+      ${i>=0?`<button class="danger" onclick="delEleve(${i})">Supprimer</button>`:"<span></span>"}
+      <div class="rowflex"><button class="ghost" onclick="closeModal()">Annuler</button><button onclick="saveEleve(${i})">Enregistrer</button></div>
+    </div>`);
+};
+window.saveEleve = i => {
+  const b = {nom:$("#en").value.trim(), prenom:$("#ep").value.trim(), classe:$("#ec").value.trim(), sexe:$("#es").value, vma:$("#ev").value===""?null:+$("#ev").value};
+  if(!b.nom || !b.classe || niveauOfB(b)==="?") return alert("Nom et classe obligatoires. Classe : 6E…, 5E…, 4E…, 3E… pour le collège ; CP, CE1, CE2, CM1, CM2 (ex. « CM2 A ») pour le primaire.");
+  if(i>=0) DATA.base[i]=b; else DATA.base.push(b);
+  bumpSetup(); closeModal(); save();
+};
+window.delEleve = i => { if(!confirm("Supprimer cet élève de la base ?")) return; DATA.base.splice(i,1); bumpSetup(); closeModal(); save(); };
+function bibList(selId){
+  const v = $("#"+(selId||"bibsel")).value;
+  let list = DATA.base.slice();
+  if(v==="prim") list = list.filter(b=>isPrim(niveauOfB(b)));
+  if(v.startsWith("niv:")) list = list.filter(b=>niveauOfB(b)===v.slice(4));
+  if(v.startsWith("cls:")) list = list.filter(b=>classKey(b.classe)===v.slice(4));
+  return list.sort((a,b)=>classKey(a.classe).localeCompare(classKey(b.classe))||ascii(a.nom).localeCompare(ascii(b.nom)));
+}
+// Logo : redimensionné (400 px max) et converti en JPEG pour le PDF
+function setLogo(file){
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 400/Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth*k)), h = Math.max(1, Math.round(img.naturalHeight*k));
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
+    DATA.meta.logo = {src: cv.toDataURL("image/jpeg", .9), w, h}; DATA.meta.logoOn = true;
+    URL.revokeObjectURL(url); bumpSetup(); save();
+  };
+  img.onerror = () => alert("Image illisible. Essaie un PNG ou un JPG.");
+  img.src = url;
+}
+window.delLogo = () => { if(!confirm("Retirer le logo du collège ?")) return; delete DATA.meta.logo; bumpSetup(); save(); };
+const logoOpt = () => (DATA.meta.logo && DATA.meta.logoOn!==false) ? {bin: atob(DATA.meta.logo.src.split(",")[1]), w: DATA.meta.logo.w, h: DATA.meta.logo.h} : null;
+window.pdfBibs = async (selId, fmt) => {
+  fmt = fmt || BF; selId = selId || "bibsel";
+  const list = bibList(selId).map(b=>({...b, prenom:cap(b.prenom), sexeTxt: sexeLbl(b.sexe)==="F"?"Fille":"Garçon", noVma: isPrim(niveauOfB(b)) && (b.vma==null || b.vma==="")}));
+  if(!list.length) return alert("Aucun élève dans cette sélection.");
+  const txt = bibsPDF(list, b => QRGen(qrCode(b), "M"), fmt, logoOpt());
+  const bytes = new Uint8Array(txt.length); for(let i=0;i<txt.length;i++) bytes[i] = txt.charCodeAt(i) & 255;
+  const v = $("#"+selId), nm = (fmt==="carte"?"cartes-qr-":"dossards-") + (v.value ? v.options[v.selectedIndex].text.replace(/[^\w-]+/g,"_") : "tous") + ".pdf";
+  const file = new File([bytes], nm, {type:"application/pdf"});
+  try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:nm}); return; } }catch(e){ if(e.name==="AbortError") return; }
+  const url = URL.createObjectURL(file), a = document.createElement("a");
+  a.href = url; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 60000);
+};
+window.printBibs = (selId, fmt) => {
+  const BF_ = fmt || BF, list = bibList(selId);
+  $("#printarea").innerHTML = `<div class="${BF_==="carte"?"bibs cards":"bibs"}">${list.map(b=>`<div class="${BF_==="carte"?"bib bcard":"bib"}">${qrSvg(qrCode(b))}<div>${logoOpt()?`<img class="blogo" src="${DATA.meta.logo.src}" alt="">`:""}<div class="bn">${esc(String(b.nom).toUpperCase())}</div><div class="bp">${esc(cap(b.prenom))}</div><div class="bc">${esc(b.classe)} · ${sexeLbl(b.sexe)==="F"?"Fille":"Garçon"}</div>${BF_==="carte" && !(isPrim(niveauOfB(b)) && (b.vma==null||b.vma===""))?`<div class="bv">VMA : ${b.vma!=null&&b.vma!==""?String(b.vma).replace(".",",")+" km/h":"?"}</div>`:""}</div></div>`).join("")}</div>`;
+  document.body.classList.add("printing");
+  print();
+};
+addEventListener("afterprint", () => document.body.classList.remove("printing"));
+
+// ----- Réglages -----
+V.reglages = () => {
+  const m=DATA.meta, c=DATA.cfg;
+  return `
+  <div class="card"><h3>Informations</h3>
+    <div class="grid g2">
+      <label class="small">Titre<br><input type="text" id="mt" value="${esc(m.titre)}" style="width:100%"></label>
+      <label class="small">Sous-titre<br><input type="text" id="ms" value="${esc(m.sousTitre)}" style="width:100%"></label>
+      <label class="small">Distance (m)<br><input type="number" id="cd" value="${c.distance}"></label>
+      <label class="small">Élèves comptés par classe (challenge)<br><input type="number" id="cn" value="${c.nbPris}"></label>
+      <label class="small">Temps « non noté » à partir de (min)<br><input type="number" id="cnn" value="${c.tempsNN}"></label>
+      <label class="small">Départs<br><select id="cdep" ${anyStarted()?"disabled":""}><option value="commun" ${c.departs!=="separes"?"selected":""}>Un départ par niveau (F + G)</option><option value="separes" ${c.departs==="separes"?"selected":""}>Filles et garçons séparés</option></select></label>
+    </div>
+    <div style="margin-top:10px"><button onclick="saveCfg()">Enregistrer</button></div>
+  </div>
+  <div class="card"><h3>Barème (seuils en minutes selon la VMA)</h3>
+    <div class="tablewrap" style="box-shadow:none"><table><thead><tr><th class="num">VMA</th><th class="num">V+ si ≤</th><th class="num">V si ≤</th><th class="num">J si ≤</th></tr></thead><tbody>
+    ${DATA.bareme.map((r,i)=>`<tr style="cursor:default"><td class="num"><b>${r[0]}</b></td>${[1,2,3].map(j=>`<td class="num"><input type="number" step="0.1" data-b="${i},${j}" value="${r[j]}" style="width:80px;text-align:right"></td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <p class="small muted">Plancher VMA : ${c.plancher} km/h. Au-delà du seuil J : R. Points challenge : ${NOTE_ORDER.map(n=>n+" = "+DATA.points[n]).join(" · ")}.</p>
+    <button onclick="saveBareme()">Enregistrer le barème</button>
+  </div>
+  <div class="card"><h3>🔄 Synchronisation en direct (plusieurs postes)</h3>
+    <p class="small muted">Tous les appareils qui saisissent le <b>même code de course</b> partagent en direct les élèves, les départs et les arrivées : un poste « arrivée filles » et un poste « arrivée garçons » alimentent le même classement. Choisis un code difficile à deviner : c'est lui qui protège l'accès aux données.</p>
+    <div class="grid g2">
+      <label class="small">Code de course<br><input type="text" id="syroom" value="${esc(SY.room)}" placeholder="CROSS-GP-2027-K7" autocapitalize="characters" style="width:100%"></label>
+      <label class="small">Nom de ce poste<br><input type="text" id="sylabel" value="${esc(SY.label)}" placeholder="${esc(posteLbl()||"Tablette 1")}" onchange="syncLabel()" style="width:100%"></label>
+    </div>
+    <div class="rowflex" style="margin-top:10px">${SY.on?`<button class="ghost" onclick="syncOn()">Changer de code</button><button class="danger" onclick="syncOff()">Désactiver</button>`:`<button onclick="syncOn()">Activer avec ce code</button>`}<button class="go" onclick="shareSync()">📲 Ajouter une tablette (QR)</button><button class="ghost" onclick="joinRace()">📷 Rejoindre (scanner)</button></div>
+    ${SY.on?`<p class="small" style="margin-bottom:0">${syncText()}</p>`:""}
+  </div>
+  <div class="card"><h3>Sauvegarde et 2e téléphone</h3>
+    <p class="small muted">Tout est enregistré sur cet appareil. Exporte une sauvegarde après chaque course. Pour préparer un 2e téléphone, exporte ici et importe le fichier là-bas. Après la course, importe le fichier de l'autre téléphone avec « Fusionner » pour réunir les arrivées.</p>
+    <div class="rowflex">
+      <button onclick="dl('cross-sauvegarde-'+stamp()+'.json', JSON.stringify(DATA))">⬇︎ Exporter la sauvegarde</button>
+      <label class="btn ghost">⬆︎ Fusionner un fichier<input type="file" accept=".json" class="hide" onchange="importFile(this,'merge')"></label>
+      <label class="btn ghost">⬆︎ Remplacer par un fichier<input type="file" accept=".json" class="hide" onchange="importFile(this,'replace')"></label>
+      <button class="ghost" onclick="exportCSV(true)">⬇︎ Résultats (CSV)</button>
+    </div>
+  </div>
+  <div class="card"><h3>Publier les résultats</h3>
+    <p class="small muted">Pour que collègues et élèves voient les résultats sur le site : exporte la sauvegarde, renomme-la <b>data.json</b>, mets-la dans le dossier du site et redépose-le sur Netlify. Les visiteurs verront ces résultats ; ton téléphone garde ses propres données.</p>
+  </div>
+  <div class="card"><h3>Nouvelle année</h3>
+    <div class="rowflex">
+      <button class="ghost" onclick="wipe('courses')">Effacer les courses (garder les élèves)</button>
+      <button class="danger" onclick="wipe('all')">Tout effacer</button>
+    </div>
+  </div>`;
+};
+window.saveCfg = () => {
+  Object.assign(DATA.meta,{titre:$("#mt").value,sousTitre:$("#ms").value});
+  Object.assign(DATA.cfg,{distance:+$("#cd").value||2500,nbPris:+$("#cn").value||15,tempsNN:+$("#cnn").value||45});
+  if(!anyStarted()) DATA.cfg.departs = $("#cdep").value;
+  bumpSetup(); save(); alert("Enregistré ✔");
+};
+window.saveBareme = () => { document.querySelectorAll("[data-b]").forEach(inp=>{ const [i,j]=inp.dataset.b.split(",").map(Number); const v=+inp.value; if(v>0) DATA.bareme[i][j]=v; }); bumpSetup(); save(); alert("Barème enregistré ✔"); };
+window.wipe = what => {
+  if(what==="courses"){ if(!confirm("Effacer tous les départs et arrivées ? Les élèves sont conservés.")) return; if(prompt("Pour confirmer, tape EFFACER")!=="EFFACER") return; Object.keys(DATA.courses).forEach(resetCourse); }
+  else { if(!confirm("Tout effacer (élèves, courses, réglages) ?")) return; if(prompt("Pour confirmer, tape EFFACER")!=="EFFACER") return; DATA = fixup(clone(EMPTY)); SY.on=false; saveSY(); }
+  save();
+};
+window.importFile = (inp, mode) => {
+  const f = inp.files[0]; if(!f) return;
+  f.text().then(t=>{
+    let d; try{ d = JSON.parse(t); if(!Array.isArray(d.base)) throw 0; }catch(e){ return alert("Fichier invalide."); }
+    d = fixup(d);
+    if(mode==="replace"){ if(!confirm("Remplacer toutes les données de cet appareil par ce fichier ?")) return; DATA = d; DATA.setupVer = now(); save(); return alert("Données remplacées ✔"); }
+    const keys = new Set(DATA.base.map(keyOfEleve)); let ne=0;
+    d.base.forEach(b=>{ if(!keys.has(keyOfEleve(b))){ DATA.base.push(b); keys.add(keyOfEleve(b)); ne++; } });
+    if(ne) bumpSetup();
+    const before = Object.values(DATA.courses).reduce((t,c)=>t+c.arrivees.length,0);
+    mergeCourses(d.courses);
+    const na = Object.values(DATA.courses).reduce((t,c)=>t+c.arrivees.length,0) - before;
+    save(); alert(`Fusion terminée ✔\n${ne} élève(s) ajouté(s), ${na} arrivée(s) ajoutée(s).`);
+  });
+  inp.value = "";
+};
+
+// ---------- Fiche élève ----------
+window.fiche = id => {
+  const e = R.eleves[id];
+  let jauge = "";
+  if(e.seuils && e.statut==="classe"){
+    const [a,b,c]=e.seuils, lo=Math.min(e.minutes,a)*.85, hi=Math.max(e.minutes,c)*1.12, W=x=>(x-lo)/(hi-lo)*100;
+    jauge = `<div class="small muted">Position par rapport au barème (VMA ${e.vmaUtil})</div>
+    <div class="gauge"><i style="width:${W(a)}%;background:var(--vp)"></i><i style="width:${W(b)-W(a)}%;background:var(--v)"></i><i style="width:${W(c)-W(b)}%;background:var(--j)"></i><i style="flex:1;background:var(--r)"></i><span class="mk" style="left:calc(${W(e.minutes)}% - 1px)"></span></div>
+    <div class="small muted" style="display:flex;justify-content:space-between"><span>V+ ≤ ${fmtTime(a)}</span><span>V ≤ ${fmtTime(b)}</span><span>J ≤ ${fmtTime(c)}</span></div>`;
+  }
+  const nNS = R.coureurs.filter(x=>x.niveau===e.niveau&&x.sexe===e.sexe).length;
+  openModal(`
+    <div class="rowflex" style="justify-content:space-between"><div><h2 style="margin:0">${nomComplet(e)}</h2><div class="muted">${esc(e.classe)} · ${e.sexe==="F"?"Fille":"Garçon"} · VMA ${e.vma??"?"} km/h</div></div><div style="font-size:22px">${pill(e)}</div></div>
+    ${e.statut==="absent"?`<p class="note">Pas encore d'arrivée enregistrée.</p>`:e.statut==="nn"?`<p class="note">${e.motif?e.motif+" — non noté, 0 point.":`Non noté (temps ≥ ${R.cfg.tempsNN} min).`}</p>`:`
+    <div class="kv">
+      <div><span>Temps</span><b>${fmtTime(e.minutes,true)}</b></div>
+      <div><span>Vitesse moyenne</span><b>${(e.distance/1000/(e.minutes/60)).toFixed(1)} km/h</b></div>
+      <div><span>Rang ${e.niveau} ${e.sexe==="F"?"filles":"garçons"}</span><b>${e.rangNivSexe} / ${nNS}</b></div>
+      <div><span>Rang dans la classe</span><b>${e.rangClasse} / ${R.classes[e.classeKey].partants}</b></div>
+      ${e.prim?`<div><span>Distance</span><b>${e.distance} m</b></div>
+      <div><span>Rang ${e.niveau} (filles + garçons)</span><b>${e.rangNiveau} / ${R.coureurs.filter(x=>x.niveau===e.niveau).length}</b></div>`:
+      `<div><span>Points challenge</span><b>${e.points}${R.classes[e.classeKey].retenus.includes(e.id)?" ✔":""}</b></div>
+      <div><span>Général ${e.sexe==="F"?"filles":"garçons"}</span><b>${e.rangGeneral} / ${R.coureurs.filter(x=>x.sexe===e.sexe&&!x.prim).length}</b></div>`}
+    </div>${e.prim?"":jauge}`}
+    <div style="margin-top:16px;text-align:right"><button onclick="closeModal()">Fermer</button></div>`);
+};
+
+// ---------- Scanner (caméra) ----------
+const SC = {kind:"arr", race:null, mode:null, stream:null, raf:0, det:null, canvas:null, last:{}, busy:false, lock:null, flashT:0};
+function loadJsQR(){
+  if(window.jsQR) return Promise.resolve();
+  return new Promise((ok,ko)=>{ const s=document.createElement("script"); s.src=JSQR_URL; s.onload=ok; s.onerror=()=>ko(new Error("lecteur QR non chargé (connexion ?)")); document.head.appendChild(s); });
+}
+async function camStart(onCode){
+  $("#vmsg").textContent = "Ouverture de la caméra…";
+  try{
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error("caméra indisponible (le site doit être ouvert en https)");
+    if("BarcodeDetector" in window){ try{ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes("qr_code")) SC.det=new BarcodeDetector({formats:["qr_code"]}); }catch(e){} }
+    if(!SC.det) await loadJsQR();
+    SC.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+    const v=$("#video"); v.srcObject=SC.stream; await v.play();
+    $("#vmsg").textContent = "";
+  }catch(e){ $("#vmsg").innerHTML = `📷 ${esc(e.message||e)}<br><br>Autorise la caméra pour ce site, ou utilise la saisie manuelle.`; return; }
+  SC.canvas = SC.canvas || document.createElement("canvas");
+  const ctx = SC.canvas.getContext("2d",{willReadFrequently:true});
+  let lastT = 0;
+  const loop = async t => {
+    SC.raf = requestAnimationFrame(loop);
+    if(SC.busy || t-lastT < 90) return; lastT = t;
+    const v=$("#video"); if(v.readyState<2) return;
+    SC.busy = true; const at = now();
+    try{
+      if(SC.det){ const r = await SC.det.detect(v); r.forEach(c=>onCode(c.rawValue, at)); }
+      else {
+        const s = Math.min(1, 720/Math.max(v.videoWidth,v.videoHeight)), w=Math.round(v.videoWidth*s), h=Math.round(v.videoHeight*s);
+        SC.canvas.width=w; SC.canvas.height=h; ctx.drawImage(v,0,0,w,h);
+        const r = jsQR(ctx.getImageData(0,0,w,h).data, w, h, {inversionAttempts:"dontInvert"});
+        if(r && r.data) onCode(r.data, at);
+      }
+    }catch(e){}
+    SC.busy = false;
+  };
+  SC.raf = requestAnimationFrame(loop);
+}
+function camStop(){
+  cancelAnimationFrame(SC.raf);
+  if(SC.stream) SC.stream.getTracks().forEach(t=>t.stop());
+  SC.stream = null; $("#video").srcObject = null;
+}
+function flash(cls, html){
+  const f=$("#flash"); f.className="show "+cls; f.innerHTML=html;
+  clearTimeout(SC.flashT); SC.flashT = setTimeout(()=>f.className="", cls==="ok"?1800:3000);
+}
+function drawScanInfo(){
+  if(SC.mode==="pre") return drawPreInfo();
+  const r = raceById(SC.race); if(!r) return;
+  const k = course(SC.race);
+  $("#scTitle").innerHTML = esc(r.label) + (SY.poste?`<span class="poste">${posteLbl()}</span>`:"");
+  if(SC.kind!=="arr"){ const nab=k.arrivees.filter(a=>a.st==="abs").length, nd=k.arrivees.filter(a=>a.st==="disp").length;
+    $("#scCount").textContent = `Mode ${SC.kind==="abs"?"ABSENTS":"DISPENSÉS"} · ${nab} absent${nab>1?"s":""}, ${nd} dispensé${nd>1?"s":""} · ${Math.max(0,raceEleves(r).length-k.arrivees.length)} non enregistrés`; }
+  else {
+  const pop = raceEleves(r).filter(e=>!SY.poste||e.sexe===SY.poste), mine = k.arrivees.filter(a=>{const e=R.idx[keyFromCode(a.code)]; return !a.st && (!SY.poste||!e||e.sexe===SY.poste);}).length;
+  const na = k.arrivees.filter(a=>!a.st).length;
+  $("#scCount").textContent = SY.poste ? `${mine} / ${pop.length} ${SY.poste==="F"?"filles":"garçons"} · ${na} arrivés au total` : `${na} / ${pop.length} arrivés`;
+  }
+  const showSt = SC.kind!=="arr";
+  const L = k.arrivees.filter(a=>showSt ? a.st : !a.st);
+  $("#scanlast").innerHTML = (showSt ? L.slice().sort((a,b)=>(b.at||0)-(a.at||0)) : L.slice().reverse()).slice(0,30).map((a,i)=>{
+    const e = R.idx[keyFromCode(a.code)];
+    return `<div><b>${showSt?(a.st==="abs"?"Abs":"Disp"):L.length-i}</b><span class="g">${e?nomComplet(e)+" · "+esc(e.classe):esc(a.code)}</span><span>${showSt?"":fmtTime(a.ms/60000,true)}</span></div>`;
+  }).join("");
+}
+function record(r, e, code, at){
+  const k = course(r.id);
+  const key = keyFromCode(code);
+  let ex = k.arrivees.findIndex(a=>keyFromCode(a.code)===key);
+  if(ex>=0 && k.arrivees[ex].st){ k.arrivees.splice(ex,1); ex = -1; }   // était noté absent/dispensé : il est finalement arrivé
+  if(ex>=0){ const a=k.arrivees[ex]; beep(false); flash("warn",`⚠︎ Déjà arrivé : ${e?nomComplet(e):esc(code)}<small>${ex+1}e · ${fmtTime(a.ms/60000,true)}</small>`); return; }
+  const ms = at - k.start;
+  k.arrivees.push({code, ms, at, ver: at, dev: SY.dev});
+  k.arrivees.sort((a,b)=>a.ms-b.ms);
+  persist(); recompute(); drawScanInfo(); kickSync();
+  const pos = k.arrivees.filter(a=>!a.st).findIndex(a=>keyFromCode(a.code)===key)+1;
+  beep(true);
+  flash("ok",`#${pos} ${e?nomComplet(e):esc(code)}<small>${e?esc(e.classe)+" · ":""}${fmtTime(ms/60000,true)}${e&&e.horsBase?" · hors base":""}</small>`);
+}
+function recordStatus(r, e, code, kind){
+  const k = course(r.id), key = keyFromCode(code), lbl = kind==="abs" ? "Absent" : "Dispensé";
+  const ex = k.arrivees.findIndex(a=>keyFromCode(a.code)===key);
+  const who = e ? nomComplet(e) : esc(code);
+  if(ex>=0){
+    const a = k.arrivees[ex];
+    if(a.st===kind){ beep(false); return flash("warn",`⚠︎ Déjà noté ${lbl.toLowerCase()} : ${who}`); }
+    if(!a.st && !confirm(`${e?e.nom+" "+e.prenom:code} a déjà une arrivée (${fmtTime(a.ms/60000,true)}).\nLe marquer ${lbl.toLowerCase()} à la place ?`)) return;
+    k.arrivees.splice(ex,1);
+  }
+  const t = now();
+  k.arrivees.push({code, st:kind, ms:9e12, at:t, ver:t, ed:true, dev:SY.dev});
+  k.arrivees.sort((a,b)=>a.ms-b.ms);
+  persist(); recompute(); drawScanInfo(); kickSync();
+  beep(true);
+  flash("st",`${kind==="abs"?"🚫":"🩹"} ${lbl.toUpperCase()} : ${who}<small>${e?esc(e.classe)+" · ":""}non noté, 0 point</small>`);
+}
+function onRaceCode(raw, at){
+  if(!raw || raw.startsWith("CROSS-DEPART|")) return;
+  if(SC.last[raw] && at - SC.last[raw] < 4000) return;   // même dossard vu il y a moins de 4 s
+  SC.last[raw] = at;
+  const r = raceById(SC.race), key = keyFromCode(raw);
+  let e = R.idx[key];
+  const info = e || parseCode(raw);
+  if(!info){ beep(false); return flash("err",`QR non reconnu<small>${esc(raw.slice(0,60))}</small>`); }
+  const niv = e ? e.niveau : niveauOf(info.classe);
+  const sexe = e ? e.sexe : info.sexe;
+  if(SC.kind!=="arr"){
+    if(niv!==r.niveau || (r.sexe && sexe!==r.sexe) || (r.cls && (e?e.classeKey:info.classe)!==r.cls)){ beep(false); return flash("err",`Pas dans cette course : ${e?nomComplet(e):esc(info.nom+" "+info.prenom)}<small>${esc(e?e.classe:info.classe)}</small>`); }
+    return recordStatus(r, e, raw, SC.kind);
+  }
+  if(SY.poste && sexe!==SY.poste){ beep(false); return flash("err",`${sexe==="F"?"Fille":"Garçon"} → ${sexe==="F"?"arrivée filles":"arrivée garçons"} !<small>${e?nomComplet(e):esc(info.nom+" "+info.prenom)} n'est pas enregistré(e) ici</small>`); }
+  if(niv!==r.niveau || (r.sexe && sexe!==r.sexe) || (r.cls && (e?e.classeKey:info.classe)!==r.cls)){ beep(false); return flash("err",`Pas dans cette course : ${e?nomComplet(e):esc(info.nom+" "+info.prenom)}<small>${esc(e?e.classe:info.classe)} · ${sexe==="F"?"fille":"garçon"}</small>`); }
+  record(r, e, raw, at);
+}
+let wakeLock = null;
+async function keepAwake(on){
+  try{ if(on && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); else if(!on && wakeLock){ await wakeLock.release(); wakeLock=null; } }catch(e){}
+}
+document.addEventListener("visibilitychange", () => { if(SC.race && document.visibilityState==="visible") keepAwake(true); });
+function setKind(k){
+  const st = SC.race && DATA.courses[SC.race] ? DATA.courses[SC.race].start : null;
+  if(k==="arr" && !st) k = "abs";
+  SC.kind = k; SC.last = {};
+  document.querySelectorAll("#scKind button").forEach(b=>{ b.classList.toggle("on", b.dataset.k===k); b.disabled = b.dataset.k==="arr" && !st; });
+  $("#scan").classList.toggle("k-abs", k==="abs"); $("#scan").classList.toggle("k-disp", k==="disp");
+  if(SC.race || SC.mode==="pre") drawScanInfo();
+}
+$("#scKind").onclick = ev => { const b = ev.target.closest("button[data-k]"); if(b && !b.disabled) setKind(b.dataset.k); };
+window.openScan = (id, kind) => {
+  SC.race = id; SC.mode = "race"; SC.last = {}; $("#scKind").classList.remove("hide"); setKind(kind || "arr");
+  $("#scan").classList.add("open"); $("#scShare").classList.remove("hide"); $("#scManual").classList.remove("hide"); $("#scList").classList.remove("hide");
+  beep.prime = true; try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); AC.resume(); }catch(e){}
+  drawScanInfo(); keepAwake(true); camStart(onRaceCode); startTick();
+};
+function closeScan(){ $("#scan").classList.remove("k-abs","k-disp"); camStop(); keepAwake(false); SC.race=null; SC.mode=null; $("#scan").classList.remove("open"); $("#flash").className=""; route(); }
+$("#scClose").onclick = closeScan;
+$("#scShare").onclick = () => {
+  if(navigator.onLine) return shareSync();
+  const k = course(SC.race);
+  openModal(`<h2 style="margin-top:0">Ajouter un 2e téléphone</h2><p class="small muted">Sur l'autre téléphone (avec la même base élèves) : onglet Course → « Rejoindre un départ », puis scanne ce code. Il chronométrera avec la même heure de départ.</p>
+  <div style="text-align:center">${qrSvg("CROSS-DEPART|"+SC.race+"|"+k.start,240)}<div class="small muted">${esc(raceById(SC.race).label)} · départ ${new Date(k.start).toLocaleTimeString("fr-FR")}</div></div>
+  <div style="text-align:right;margin-top:12px"><button onclick="closeModal()">Fermer</button></div>`);
+};
+$("#scManual").onclick = () => {
+  if(SC.mode==="pre") return preManual();
+  const r = raceById(SC.race);
+  const kind = SC.kind;
+  openModal(`<h2 style="margin-top:0">${kind==="arr"?"Arrivée manuelle":kind==="abs"?"Noter absent":"Noter dispensé"}</h2><p class="small muted">${kind==="arr"?"Le temps enregistré est celui du moment où tu touches le nom.":"Liste des élèves pas encore enregistrés dans cette course : touche un nom pour le noter "+(kind==="abs"?"absent.":"dispensé.")}</p>
+    <input type="search" id="mq" placeholder="Nom ou prénom…" style="width:100%"><ul class="list" id="ml" style="margin-top:8px"></ul>
+    <div style="text-align:right;margin-top:12px"><button class="ghost" onclick="closeModal()">Fermer</button></div>`);
+  const draw = () => {
+    const q = ascii($("#mq").value);
+    const done = new Set(course(SC.race).arrivees.map(a=>keyFromCode(a.code)));
+    const list = raceEleves(r).filter(e=>(kind!=="arr"||!SY.poste||e.sexe===SY.poste) && !done.has(keyFromCode(e.code)) && (!q || ascii(e.nom+" "+e.prenom).includes(q) || ascii(e.prenom+" "+e.nom).includes(q))).slice(0,80);
+    $("#ml").innerHTML = list.map(e=>`<li data-id="${e.id}"><span class="grow"><b>${nomComplet(e)}</b> <span class="muted small">${esc(e.classe)}</span></span><span class="t">＋</span></li>`).join("") || `<li class="muted">Aucun élève</li>`;
+  };
+  $("#mq").oninput = draw;
+  $("#ml").onclick = ev => { const li=ev.target.closest("li[data-id]"); if(!li) return; const at=now(); const e=R.eleves[+li.dataset.id]; if(kind==="arr"){ record(r, e, e.code, at); closeModal(); } else { recordStatus(r, e, e.code, kind); draw(); } };
+  draw(); setTimeout(()=>$("#mq").focus(),50);
+};
+$("#scList").onclick = () => {
+  if(SC.mode==="pre") return preList();
+  const k = course(SC.race);
+  openModal(`<h2 style="margin-top:0">Arrivées — ${esc(raceById(SC.race).label)}</h2>
+    <ul class="list">${k.arrivees.map((a,i)=>{const e=R.idx[keyFromCode(a.code)];return `<li style="cursor:default"><span class="rk">${a.st?(a.st==="abs"?"Abs":"Disp"):i+1}</span><span class="grow">${e?nomComplet(e)+' <span class="muted small">'+esc(e.classe)+"</span>":esc(a.code)}</span><span class="t">${a.st?"":fmtTime(a.ms/60000,true)}</span>
+      ${a.st?"":`<button class="ghost" style="min-height:34px;padding:4px 10px" onclick="editArr(${i})">✎</button>`}<button class="ghost" style="min-height:34px;padding:4px 10px;color:var(--r)" onclick="delArr(${i})">✕</button></li>`}).join("") || '<li class="muted">Aucune arrivée</li>'}</ul>
+    <div style="text-align:right;margin-top:12px"><button onclick="closeModal()">Fermer</button></div>`);
+};
+window.delArr = i => { const k=course(SC.race); const a=k.arrivees[i]; const e=R.idx[keyFromCode(a.code)]; if(!confirm(`Supprimer l'arrivée de ${e?e.nom+" "+e.prenom:a.code} ?`)) return; k.tomb = k.tomb||{}; k.tomb[keyFromCode(a.code)] = now(); k.arrivees.splice(i,1); persist(); recompute(); drawScanInfo(); kickSync(); $("#scList").onclick(); };
+window.editArr = i => { const k=course(SC.race); const a=k.arrivees[i]; const v=prompt("Nouveau temps (min:sec.dixièmes)", fmtTime(a.ms/60000,true)); if(v==null) return; const m=parseTime(v); if(m==null) return alert("Format invalide, ex. 13:42.5"); a.ms=Math.round(m*60000); a.ed=true; a.ver=now(); k.arrivees.sort((x,y)=>x.ms-y.ms); persist(); recompute(); drawScanInfo(); kickSync(); $("#scList").onclick(); };
+window.joinRace = () => {
+  SC.race = null; SC.mode = "join"; $("#scKind").classList.add("hide"); SC.last = {};
+  $("#scan").classList.add("open"); ["#scShare","#scManual","#scList"].forEach(s=>$(s).classList.add("hide"));
+  $("#scTitle").textContent = "Rejoindre une course"; $("#scCount").textContent = "Scanne le QR « Ajouter une tablette » affiché sur l'appareil principal"; $("#scClock").textContent = ""; $("#scanlast").innerHTML = "";
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); AC.resume(); }catch(e){}
+  camStart((raw) => {
+    if(SC.mode!=="join") return;
+    const room = roomFromQR(raw);
+    if(room){ SC.mode = null; beep(true); closeScan(); joinRoom(room); return; }
+    const m = /^CROSS-DEPART\|([^|]+)\|(\d+)$/.exec(raw||"");          // ancien QR de départ (sans réseau)
+    if(!m || !raceById(m[1])){ if(!SC.last.x){ SC.last.x=1; beep(false); flash("err","Ce n'est pas un QR « Ajouter une tablette »"); setTimeout(()=>SC.last.x=0,2500);} return; }
+    SC.mode = "race"; const k = course(m[1]);
+    if(k.start && k.start !== +m[2] && !confirm("Cette course a déjà un départ sur ce téléphone. Le remplacer ?")) { closeScan(); return; }
+    k.start = +m[2]; k.startVer = now(); k.end = null; k.endVer = now(); persist(); recompute(); kickSync();
+    camStop(); beep(true); openScan(m[1]);
+  });
+};
+
+// ----- Connexion d'une tablette : QR = code de synchro, la base arrive par le serveur -----
+function roomFromQR(raw){
+  raw = String(raw||"").trim();
+  let m = /[?&#]rejoindre=([A-Za-z0-9_-]{6,40})/.exec(raw) || /^CROSS-SYNC\|([A-Za-z0-9_-]{6,40})$/.exec(raw);
+  return m ? m[1].toUpperCase() : null;
+}
+const joinURL = room => location.origin + location.pathname + "?rejoindre=" + encodeURIComponent(room);
+function genRoom(){ const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r="CROSS-"; for(let i=0;i<6;i++) r+=a[Math.floor(Math.random()*a.length)]; return r; }
+function waitSync(ms){
+  const t0 = Date.now(), last0 = SYNC.last;
+  return new Promise(res => { const it = setInterval(()=>{
+    if(SYNC.last > last0 && !SYNC.busy){ clearInterval(it); res(true); }
+    else if(SYNC.err && Date.now()-t0 > 2500){ clearInterval(it); res(false); }
+    else if(Date.now()-t0 > ms){ clearInterval(it); res(false); }
+  }, 250); });
+}
+window.shareSync = async () => {
+  if(!DATA.base.length) return alert("Importe d'abord les élèves sur cet appareil : c'est cette base qui sera envoyée à l'autre tablette.");
+  openModal(`<h2 style="margin-top:0">Ajouter une tablette</h2><p class="muted">Préparation de la connexion…</p>`);
+  if(!SY.on || !SY.room){ SY.room = genRoom(); SY.on = true; SY.rtt = 1e9; SY.label = SY.label || "Poste principal"; SYNC.etags = {}; SYNC.peers = {}; SYNC.last = 0; SYNC.err = ""; }
+  if(!DATA.setupVer || (SY.sentSetup||0) < DATA.setupVer){ if(!DATA.setupVer) DATA.setupVer = now(); SY.sentSetup = 0; }
+  saveSY(); persist(); SYNC.dirty = true; syncNow();
+  const ok = await waitSync(12000);
+  drawSyncChip();
+  if(!ok) return openModal(`<h2 style="margin-top:0">Connexion impossible</h2><p class="note">${esc(SYNC.err || "Pas de réponse du serveur.")}</p><p class="small muted">Vérifie que cet appareil a Internet, puis réessaie.</p><div style="text-align:right"><button onclick="closeModal()">Fermer</button></div>`);
+  openModal(`<h2 style="margin-top:0">Ajouter une tablette</h2>
+    <p class="small muted" style="margin-top:0">Sur l'autre tablette : ouvre l'appli → onglet <b>Course</b> → <b>📷 Rejoindre (scanner le QR)</b>, puis scanne ce code. Elle reçoit toute la base (${DATA.base.length} élèves), les réglages, le logo et les courses, puis reste synchronisée.</p>
+    <div style="text-align:center;background:#fff;padding:8px;border-radius:16px">${qrSvg(joinURL(SY.room),250)}</div>
+    <p style="text-align:center;margin:8px 0 0">Code : <b style="font-size:20px;letter-spacing:1px">${esc(SY.room)}</b></p>
+    <p class="small muted" style="text-align:center;margin:4px 0 0">Sans scanner : Réglages → Synchronisation → tape ce code.</p>
+    <div style="text-align:right;margin-top:12px"><button onclick="closeModal();route()">Terminé</button></div>`);
+};
+window.joinRoom = async room => {
+  if(SY.on && SY.room === room){ alert("Cet appareil est déjà connecté à " + room + "."); return; }
+  const had = DATA.base.length;
+  if(!confirm(`Rejoindre la course ${room} ?\nLa base élèves et les réglages de l'appareil principal vont être importés ici.` + (had ? `\n\n⚠︎ Les ${had} élèves déjà présents sur cet appareil seront remplacés.` : ""))) return;
+  DATA.setupVer = 0; persist();
+  SY.room = room; SY.on = true; SY.sentSetup = 0; SY.rtt = 1e9; SY.label = SY.label || ("Tablette " + Math.floor(Math.random()*90+10));
+  SYNC.etags = {}; SYNC.peers = {}; SYNC.last = 0; SYNC.err = ""; saveSY();
+  openModal(`<h2 style="margin-top:0">Import en cours…</h2><p class="muted">Récupération de la base de l'appareil principal.</p>`);
+  SYNC.dirty = true; syncNow();
+  const ok = await waitSync(15000);
+  if(ok && !DATA.base.length){ await new Promise(r=>setTimeout(r,1500)); syncNow(); await waitSync(8000); }
+  drawSyncChip();
+  if(!ok) return openModal(`<h2 style="margin-top:0">Import impossible</h2><p class="note">${esc(SYNC.err || "Pas de réponse du serveur.")}</p><p class="small muted">Vérifie la connexion Internet. La synchro réessaiera toute seule toutes les 3 secondes.</p><div style="text-align:right"><button onclick="closeModal();route()">Fermer</button></div>`);
+  const nr = RACES().filter(r=>course(r.id).start).length;
+  openModal(`<h2 style="margin-top:0">✅ Tablette connectée</h2>
+    <p><b>${DATA.base.length} élèves</b> importés${DATA.meta.logo?", logo du collège":""}${nr?`, ${nr} course${nr>1?"s":""} déjà lancée${nr>1?"s":""}`:""}.</p>
+    <p class="small muted">Cette tablette est maintenant synchronisée (code ${esc(room)}). Choisis son poste dans l'onglet Course : « Arrivée filles » ou « Arrivée garçons ».</p>
+    <div style="text-align:right"><button onclick="closeModal();location.hash='course';route()">Aller à la course</button></div>`);
+  route();
+};
+
+// ----- Appel avant la course : absents / dispensés, tous niveaux -----
+window.preScan = kind => {
+  SC.race = null; SC.mode = "pre"; SC.last = {};
+  $("#scan").classList.add("open"); $("#scKind").classList.remove("hide");
+  ["#scShare"].forEach(s=>$(s).classList.add("hide")); ["#scManual","#scList"].forEach(s=>$(s).classList.remove("hide"));
+  $("#scTitle").textContent = "Appel — tous niveaux"; $("#scClock").textContent = "";
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); AC.resume(); }catch(e){}
+  setKind(kind); drawPreInfo(); camStart(onPreCode);
+};
+function preEntries(){
+  const L = [];
+  Object.entries(DATA.courses).forEach(([id,c]) => c.arrivees.forEach((a,i) => { if(a.st) L.push({id, i, a, e: R.idx[keyFromCode(a.code)]}); }));
+  return L.sort((x,y)=>(y.a.at||0)-(x.a.at||0));
+}
+function drawPreInfo(){
+  const L = preEntries(), na = L.filter(x=>x.a.st==="abs").length, nd = L.length - na;
+  $("#scCount").textContent = `Mode ${SC.kind==="abs"?"ABSENTS":"DISPENSÉS"} · ${na} absent${na>1?"s":""}, ${nd} dispensé${nd>1?"s":""} au total`;
+  $("#scanlast").innerHTML = L.slice(0,40).map(x=>`<div><b>${x.a.st==="abs"?"Abs":"Disp"}</b><span class="g">${x.e?nomComplet(x.e)+" · "+esc(x.e.classe):esc(x.a.code)}</span><span>${x.e?x.e.niveau:""}</span></div>`).join("");
+}
+function onPreCode(raw, at){
+  if(SC.mode!=="pre" || !raw) return;
+  if(SC.last[raw] && at - SC.last[raw] < 4000) return;
+  SC.last[raw] = at;
+  if(raw.startsWith("CROSS-DEPART|")) return;
+  const e = R.idx[keyFromCode(raw)];
+  if(!e){ beep(false); return flash("err", parseCode(raw) ? `Élève pas dans la base<small>Ajoute-le d'abord : Élèves → Ajouter en scannant un QR</small>` : `QR non reconnu<small>${esc(raw.slice(0,60))}</small>`); }
+  const r = raceOfEleve(DATA.cfg, e, DATA.base);
+  if(!r){ beep(false); return flash("err", `Niveau inconnu pour ${nomComplet(e)}`); }
+  recordStatus(r, e, raw, SC.kind);
+}
+function preManual(){
+  const kind = SC.kind;
+  openModal(`<h2 style="margin-top:0">${kind==="abs"?"Noter absent":"Noter dispensé"}</h2><p class="small muted">Tous niveaux. Touche un nom pour le noter ${kind==="abs"?"absent":"dispensé"}.</p>
+    <input type="search" id="mq" placeholder="Nom, prénom ou classe…" style="width:100%"><ul class="list" id="ml" style="margin-top:8px"></ul>
+    <div style="text-align:right;margin-top:12px"><button class="ghost" onclick="closeModal()">Fermer</button></div>`);
+  const draw = () => {
+    const q = ascii($("#mq").value);
+    const done = new Set(); Object.values(DATA.courses).forEach(c=>c.arrivees.forEach(a=>done.add(keyFromCode(a.code))));
+    const list = R.eleves.filter(e=>!e.horsBase && !done.has(keyFromCode(e.code)) && (!q || ascii(e.nom+" "+e.prenom+" "+e.classe).includes(q) || ascii(e.prenom+" "+e.nom).includes(q))).slice(0,80);
+    $("#ml").innerHTML = list.map(e=>`<li data-id="${e.id}"><span class="grow"><b>${nomComplet(e)}</b> <span class="muted small">${esc(e.classe)}</span></span><span class="t">＋</span></li>`).join("") || `<li class="muted">Aucun élève</li>`;
+  };
+  $("#mq").oninput = draw;
+  $("#ml").onclick = ev => { const li=ev.target.closest("li[data-id]"); if(!li) return; const e=R.eleves[+li.dataset.id]; const r=raceOfEleve(DATA.cfg,e,DATA.base); if(r){ recordStatus(r, e, e.code, kind); draw(); } };
+  draw(); setTimeout(()=>$("#mq").focus(),50);
+}
+function preList(){
+  const L = preEntries();
+  openModal(`<h2 style="margin-top:0">Absents et dispensés</h2>
+    <ul class="list">${L.map(x=>`<li style="cursor:default"><span class="rk">${x.a.st==="abs"?"Abs":"Disp"}</span><span class="grow">${x.e?nomComplet(x.e)+' <span class="muted small">'+esc(x.e.classe)+"</span>":esc(x.a.code)}</span>
+      <button class="ghost" style="min-height:34px;padding:4px 10px;color:var(--r)" onclick="delPre('${x.id}',${x.i})">✕</button></li>`).join("") || '<li class="muted">Aucun pour l\'instant</li>'}</ul>
+    <div style="text-align:right;margin-top:12px"><button onclick="closeModal()">Fermer</button></div>`);
+}
+window.delPre = (id, i) => {
+  const k = course(id), a = k.arrivees[i]; if(!a) return;
+  k.tomb = k.tomb||{}; k.tomb[keyFromCode(a.code)] = now(); k.arrivees.splice(i,1);
+  persist(); recompute(); drawPreInfo(); kickSync(); preList();
+};
+
+// ----- Ajout d'élèves en scannant leur QR -----
+window.addByScan = () => {
+  SC.race = null; SC.mode = "add"; $("#scKind").classList.add("hide"); SC.last = {}; SC.added = [];
+  $("#scan").classList.add("open"); ["#scShare","#scManual","#scList"].forEach(s=>$(s).classList.add("hide"));
+  $("#scTitle").textContent = "Ajouter des élèves"; $("#scClock").textContent = "";
+  $("#scCount").textContent = "Scanne le QR du dossard : l'élève est ajouté à sa classe";
+  $("#scanlast").innerHTML = "";
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); AC.resume(); }catch(e){}
+  camStart(onAddCode);
+};
+function onAddCode(raw, at){
+  if(SC.mode!=="add" || !raw) return;
+  if(SC.last[raw] && at - SC.last[raw] < 4000) return;
+  SC.last[raw] = at;
+  if(raw.startsWith("CROSS-DEPART|")){ beep(false); return flash("err","C'est un QR de départ, pas un dossard"); }
+  const p = parseCode(raw);
+  if(!p || niveauOfB({classe:p.classe})==="?"){ beep(false); return flash("err",`QR non reconnu<small>${esc(raw.slice(0,60))}</small>`); }
+  const key = keyFromCode(raw);
+  const ex = DATA.base.find(b=>keyOfEleve(b)===key);
+  if(ex){ beep(false); return flash("warn",`Déjà dans la base : ${esc(String(ex.nom).toUpperCase())} ${esc(cap(ex.prenom))}<small>${esc(ex.classe)}</small>`); }
+  // on rattache à la classe existante si elle est déjà créée (ex. « 6EBLEUE » → « 6E Bleue »)
+  const cls = DATA.base.find(b=>classKey(b.classe)===p.classe);
+  const b = {nom:p.nom, prenom:cap(p.prenom), classe: cls ? cls.classe : p.classe.replace(/^(\d)E([A-Z]+)$/, (m,d,r)=>d+"E "+cap(r)).replace(/^(CP|CE1|CE2|CM1|CM2)([A-Z0-9]+)$/, "$1 $2"), sexe:p.sexe, vma: p.vma ? p.vma : null};
+  DATA.base.push(b); bumpSetup(); persist(); recompute(); kickSync();
+  SC.added.unshift({b, i:DATA.base.length-1});
+  beep(true);
+  flash("ok",`＋ ${esc(String(b.nom).toUpperCase())} ${esc(b.prenom)}<small>${esc(b.classe)}${cls?"":" (nouvelle classe)"} · ${b.sexe==="F"?"fille":"garçon"} · VMA ${b.vma??"?"}</small>`);
+  $("#scCount").textContent = `${SC.added.length} élève${SC.added.length>1?"s":""} ajouté${SC.added.length>1?"s":""} — touche un nom pour le modifier`;
+  $("#scanlast").innerHTML = SC.added.slice(0,30).map(x=>`<div data-k="${esc(keyOfEleve(x.b))}" style="cursor:pointer"><b>＋</b><span class="g">${esc(String(x.b.nom).toUpperCase())} ${esc(x.b.prenom)} · ${esc(x.b.classe)}</span><span>✎</span></div>`).join("");
+}
+$("#scanlast").addEventListener("click", ev => {
+  const d = ev.target.closest("[data-k]"); if(!d || SC.mode!=="add") return;
+  const i = DATA.base.findIndex(b=>keyOfEleve(b)===d.dataset.k); if(i>=0) editEleve(i);
+});
+
+// ---------- Synchronisation entre postes ----------
+function mergeCourses(rc){
+  let changed = false;
+  Object.entries(rc||{}).forEach(([id,c])=>{
+    if(!c || typeof c!=="object") return;
+    const k = course(id); k.tomb = k.tomb||{};
+    const before = JSON.stringify(k);
+    if((c.startVer||0) > (k.startVer||0) || (!k.startVer && !k.start && c.start)){ k.start = c.start ?? null; k.startVer = c.startVer||0; }
+    if((c.endVer||0) > (k.endVer||0)){ k.end = c.end ?? null; k.endVer = c.endVer||0; }
+    Object.entries(c.tomb||{}).forEach(([key,t])=>{ if(!(k.tomb[key] >= t)) k.tomb[key] = t; });
+    const map = {}, ver = a => a.ver||a.at||0;
+    const put = a => {
+      const key = keyFromCode(a.code), b = map[key];
+      if(!b){ map[key] = a; return; }
+      if(a.ed || b.ed){ if(ver(a) > ver(b) || (ver(a)===ver(b) && String(a.dev) < String(b.dev))) map[key] = a; }
+      else if(a.ms < b.ms || (a.ms===b.ms && String(a.dev) < String(b.dev))) map[key] = a;   // même élève scanné 2 fois : on garde le 1er passage
+    };
+    k.arrivees.forEach(put); (c.arrivees||[]).forEach(a => a && a.code && put({...a}));
+    k.arrivees = Object.entries(map).filter(([key,a]) => !(k.tomb[key] >= ver(a))).map(([,a])=>a)
+      .sort((a,b)=>a.ms-b.ms || String(a.code).localeCompare(String(b.code)));
+    if(JSON.stringify(k) !== before) changed = true;
+  });
+  return changed;
+}
+const SYNC = {busy:false, dirty:true, last:0, err:"", etags:{}, peers:{}, lastPost:0};
+function kickSync(){ SYNC.dirty = true; if(SY.on) setTimeout(syncNow, 30); }
+function refreshUI(){
+  if(SC.race) { drawScanInfo(); return; }
+  const a = document.activeElement;
+  if($("#modal").classList.contains("open") || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return;
+  route();
+}
+async function syncNow(){
+  if(!SY.on || !SY.room || SYNC.busy) return;
+  SYNC.busy = true;
+  try{
+    const q = `room=${encodeURIComponent(SY.room)}&dev=${SY.dev}&sv=${DATA.setupVer||0}&known=${Object.values(SYNC.etags).join(",")}`;
+    const post = SYNC.dirty || Date.now()-SYNC.lastPost > 15000;
+    let opt = {cache:"no-store"}, sentSetup = 0;
+    if(post){
+      const body = {dev:SY.dev, state:{label:SY.label||posteLbl()||"Poste", poste:SY.poste, seen:now(), courses:DATA.courses}};
+      if((DATA.setupVer||0) > (SY.sentSetup||0)){ body.setup = {base:DATA.base,cfg:DATA.cfg,bareme:DATA.bareme,points:DATA.points,meta:DATA.meta}; body.setupVer = sentSetup = DATA.setupVer; }
+      opt = {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body), cache:"no-store"};
+      SYNC.dirty = false;
+    }
+    const t0 = Date.now();
+    const r = await fetch("/api/sync?"+q, opt);
+    const t1 = Date.now();
+    if(r.status===404) throw new Error("synchro non installée sur ce site (voir LISEZMOI)");
+    const j = await r.json().catch(()=>({error:"réponse invalide"}));
+    if(!r.ok) throw new Error(j.error || "erreur "+r.status);
+    if(post) SYNC.lastPost = t1;
+    if(sentSetup) SY.sentSetup = sentSetup;
+    const rtt = t1 - t0;
+    if(rtt < SY.rtt*1.5 || Date.now()-(SY.offAt||0) > 600000){ SY.offset = Math.round(j.now - (t0+t1)/2); SY.rtt = Math.min(rtt, SY.rtt); SY.offAt = Date.now(); }
+    let changed = false;
+    if(j.setup && j.setupVer > (DATA.setupVer||0)){
+      DATA.base = j.setup.base||[]; DATA.cfg = {...DATA.cfg, ...(j.setup.cfg||{})}; DATA.bareme = j.setup.bareme||DATA.bareme;
+      DATA.points = j.setup.points||DATA.points; DATA.meta = {...DATA.meta, ...(j.setup.meta||{})}; DATA.setupVer = j.setupVer;
+      SY.sentSetup = j.setupVer; changed = true;
+    }
+    const ids = new Set();
+    (j.devices||[]).forEach(d=>{
+      ids.add(d.id); SYNC.etags[d.id] = d.etag;
+      if(d.state){ SYNC.peers[d.id] = {label:d.state.label, poste:d.state.poste, seen:d.state.seen}; if(mergeCourses(d.state.courses)) changed = true; }
+    });
+    Object.keys(SYNC.etags).forEach(id=>{ if(!ids.has(id)){ delete SYNC.etags[id]; delete SYNC.peers[id]; } });
+    saveSY();
+    SYNC.last = Date.now(); SYNC.err = "";
+    if(changed){ persist(); recompute(); SYNC.dirty = true; refreshUI(); }
+  }catch(e){
+    SYNC.err = e.message || String(e); SYNC.dirty = true;
+  }
+  SYNC.busy = false; drawSyncChip();
+  if(SYNC.dirty && !SYNC.err) setTimeout(syncNow, 300);
+}
+function syncText(){
+  if(!SY.on) return "";
+  const peers = Object.values(SYNC.peers).filter(p => now()-p.seen < 120000);
+  if(SYNC.err) return `⚠︎ ${SYNC.err} — les scans restent sur ce poste et partiront dès le retour du réseau`;
+  if(!SYNC.last) return "Connexion à la synchro…";
+  const ago = Math.round((Date.now()-SYNC.last)/1000);
+  return `🔄 Synchro ${ago<=5?"OK":"il y a "+ago+" s"} · ${peers.length ? "avec " + peers.map(p=>esc(p.label)).join(", ") : "aucun autre poste connecté"}`;
+}
+function drawSyncChip(){
+  const c = $("#syncchip");
+  if(!SY.on){ c.classList.add("hide"); $("#scSync").textContent = ""; return; }
+  const peers = Object.values(SYNC.peers).filter(p => now()-p.seen < 120000).length;
+  c.classList.remove("hide");
+  c.className = SYNC.err ? "err" : (!SYNC.last || Date.now()-SYNC.last > 15000) ? "wait" : "ok";
+  c.textContent = SYNC.err ? "Hors ligne" : `Synchro · ${peers+1} poste${peers?"s":""}`;
+  $("#scSync").innerHTML = syncText();
+}
+setInterval(()=>{ syncNow(); drawSyncChip(); }, 3000);
+addEventListener("online", kickSync);
+window.syncOn = () => {
+  const room = $("#syroom").value.trim().toUpperCase().replace(/\s+/g,"-");
+  if(!/^[A-Z0-9_-]{6,40}$/.test(room)) return alert("Code de course : 6 à 40 caractères, lettres, chiffres ou tirets (ex. CROSS-GP-2027-K7).");
+  SY.room = room; SY.label = $("#sylabel").value.trim().slice(0,30); SY.on = true; SY.sentSetup = 0; SY.rtt = 1e9;
+  SYNC.etags = {}; SYNC.peers = {}; SYNC.last = 0; SYNC.err = ""; saveSY(); kickSync(); route();
+};
+window.syncOff = () => { SY.on = false; saveSY(); drawSyncChip(); route(); };
+window.syncLabel = () => { SY.label = $("#sylabel").value.trim().slice(0,30); saveSY(); kickSync(); };
+
+// ---------- Routage ----------
+function route(){
+  const v = location.hash.slice(1) || "accueil";
+  const view = V[v] ? v : "accueil";
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on", a.getAttribute("href")==="#"+view));
+  $("#navplus").classList.toggle("on", ["challenge","classements","eleves","primaire","reglages"].includes(view));
+  $("#app").innerHTML = V[view]();
+  if(view==="resultats") bindResultats();
+  if(view==="eleves") bindEleves();
+  if(view==="course" || view==="primaire") startTick();
+}
+window.closeModal = closeModal; window.route = route; window.dl = dl; window.stamp = stamp;
+window.__test = { get DATA(){return DATA}, get R(){return R}, onRaceCode, onAddCode, onPreCode, SC, save, setKind, roomFromQR, get SY(){return SY}, get SYNC(){return SYNC} };
+$("#navplus").onclick = ev => { ev.preventDefault();
+  openModal(`<h2 style="margin-top:0">Plus</h2><div class="moregrid">${[["primaire","🎒","École primaire"],["challenge","🏆","Challenge"],["classements","📊","Classements"],["eleves","🎽","Élèves & dossards"],["reglages","⚙️","Réglages"]].map(([h,i,l])=>`<a href="#${h}"><span class="ic">${i}</span>${l}</a>`).join("")}</div><div style="text-align:right;margin-top:14px"><button class="ghost" onclick="closeModal()">Fermer</button></div>`);
+};
+addEventListener("hashchange", () => { closeModal(); route(); scrollTo(0,0); });
+addEventListener("storage", ev => { if(ev.key===STORE){ load(); if(!SC.race) route(); } });
+
+(async () => {
+  try{ const r = await fetch("data.json", {cache:"no-store"}); if(r.ok){ const d = await r.json(); if(Array.isArray(d.base)) PUBLISHED = d; } }catch(e){}
+  load(); route(); drawSyncChip(); kickSync();
+  const jr = roomFromQR(location.search);
+  if(jr){ history.replaceState(null, "", location.pathname + location.hash); setTimeout(()=>joinRoom(jr), 300); }
+  if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>
